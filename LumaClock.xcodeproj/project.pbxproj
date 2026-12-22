@@ -7,94 +7,87 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		77DE7FCBA379817E7C40A2EF /* AppearanceTabView.swift in app:LumaClock/AppearanceTabView.swift */ = {isa = PBXBuildFile; fileRef = 6A3BB27F553586D65609C853 /* AppearanceTabView.swift */; };
-		A56AA771639E6B28EC8E282B /* ClockTabView.swift in app:LumaClock/ClockTabView.swift */ = {isa = PBXBuildFile; fileRef = EB4A108C2C36FD0CB1A3A673 /* ClockTabView.swift */; };
-		DA3A2BAC576EE1A759360D35 /* ColorEditorSheet.swift in app:LumaClock/ColorEditorSheet.swift */ = {isa = PBXBuildFile; fileRef = 98EDF8D94B29EDE73206B0FE /* ColorEditorSheet.swift */; };
-		42DDDC8AC88CBDDB5A892D7B /* Components.swift in app:LumaClock/Components.swift */ = {isa = PBXBuildFile; fileRef = E627B9DCBAD75FBD73C50A51 /* Components.swift */; };
-		DAD9BFF10F35203FC44734D5 /* LiveActivityController.swift in app:LumaClock/LiveActivityController.swift */ = {isa = PBXBuildFile; fileRef = D75241DE9015692B8E9B126A /* LiveActivityController.swift */; };
-		46C24311B39CDF904EBB0F34 /* LumaClockApp.swift in app:LumaClock/LumaClockApp.swift */ = {isa = PBXBuildFile; fileRef = 90AB60E16F3465133D087E72 /* LumaClockApp.swift */; };
-		621E9DD0138491857668C8E8 /* MoreTabView.swift in app:LumaClock/MoreTabView.swift */ = {isa = PBXBuildFile; fileRef = 4CB180C10C9B6212BBAB9186 /* MoreTabView.swift */; };
-		CC5B65006F5C9A66907F9E87 /* RootView.swift in app:LumaClock/RootView.swift */ = {isa = PBXBuildFile; fileRef = 637BB35C6FA3A7FC7E41CDDC /* RootView.swift */; };
-		A9E2B74B3681A149FA17D8BC /* SaveStyleSheet.swift in app:LumaClock/SaveStyleSheet.swift */ = {isa = PBXBuildFile; fileRef = 64A38B3925F46EABDD0BC6B0 /* SaveStyleSheet.swift */; };
-		47D1459472AEED2A1B618BD8 /* StylePreviewCard.swift in app:LumaClock/StylePreviewCard.swift */ = {isa = PBXBuildFile; fileRef = B6C9AD3F07A26369B12020D3 /* StylePreviewCard.swift */; };
-		CDB8776BE5D8818D2D7E3E7E /* SyncCoordinator.swift in app:LumaClock/SyncCoordinator.swift */ = {isa = PBXBuildFile; fileRef = 39481AA7D0C527B067E65E2F /* SyncCoordinator.swift */; };
-		59EDE15A72687C21873C63D9 /* SystemFontPickerView.swift in app:LumaClock/SystemFontPickerView.swift */ = {isa = PBXBuildFile; fileRef = E3D4AF9D3DA1A9C87C86C842 /* SystemFontPickerView.swift */; };
-		F2E00C9048BE17E3F17ECBBF /* TimeTabView.swift in app:LumaClock/TimeTabView.swift */ = {isa = PBXBuildFile; fileRef = 578BD2ED1A7591ECD3C5D876 /* TimeTabView.swift */; };
-		2CEC6C5DC286B07847DE0358 /* TypographyTabView.swift in app:LumaClock/TypographyTabView.swift */ = {isa = PBXBuildFile; fileRef = 8EA5363E71ADC3BB1F0277EB /* TypographyTabView.swift */; };
-		4D08547BFCDCD66F644A97C4 /* AppInfo.swift in app:LumaClockKit/Sources/LumaClockCore/AppInfo.swift */ = {isa = PBXBuildFile; fileRef = F194F07E84CFFDF09513723A /* AppInfo.swift */; };
-		83BA511EBCA78D588B7BE58D /* BrandIconRenderer.swift in app:LumaClockKit/Sources/LumaClockCore/BrandIconRenderer.swift */ = {isa = PBXBuildFile; fileRef = 8E85E1F28A81C899F4B48A24 /* BrandIconRenderer.swift */; };
-		F726DE5F2F5E2E41A54F1E52 /* ClockBrandMark.swift in app:LumaClockKit/Sources/LumaClockCore/ClockBrandMark.swift */ = {isa = PBXBuildFile; fileRef = 7AA9A16B74ABFEF429559038 /* ClockBrandMark.swift */; };
-		1F741F32E4638C498ED2DE9B /* ClockFaceScene.swift in app:LumaClockKit/Sources/LumaClockCore/ClockFaceScene.swift */ = {isa = PBXBuildFile; fileRef = 33D20EA678BB4E538D40A338 /* ClockFaceScene.swift */; };
-		57E0E481410AE9DB7A438714 /* ClockFont.swift in app:LumaClockKit/Sources/LumaClockCore/ClockFont.swift */ = {isa = PBXBuildFile; fileRef = 3CFBFC3858074E9E691E709D /* ClockFont.swift */; };
-		FAB2661F852B30AA89972FEE /* ClockFormatter.swift in app:LumaClockKit/Sources/LumaClockCore/ClockFormatter.swift */ = {isa = PBXBuildFile; fileRef = 4BD67F0FCC75E5794DEE9BCB /* ClockFormatter.swift */; };
-		AF00BAE1E8BCFFE19D0F49D6 /* ClockPosition.swift in app:LumaClockKit/Sources/LumaClockCore/ClockPosition.swift */ = {isa = PBXBuildFile; fileRef = 4C2EA4846EB9D0C586DAD9D1 /* ClockPosition.swift */; };
-		27436EDF2D2F0F5B35D45CFA /* ClockPreferences.swift in app:LumaClockKit/Sources/LumaClockCore/ClockPreferences.swift */ = {isa = PBXBuildFile; fileRef = E36B88B935715319929E372B /* ClockPreferences.swift */; };
-		36BA9333361C874C5D83E638 /* ClockPreset.swift in app:LumaClockKit/Sources/LumaClockCore/ClockPreset.swift */ = {isa = PBXBuildFile; fileRef = 071D706AD2E7EB9F26A34D47 /* ClockPreset.swift */; };
-		FD461B3D8F35BC9ED71994D4 /* ClockStore.swift in app:LumaClockKit/Sources/LumaClockCore/ClockStore.swift */ = {isa = PBXBuildFile; fileRef = 080504001D5DC3B78DACC6F3 /* ClockStore.swift */; };
-		1343C59A92012E5C357DC1EE /* ClockTicker.swift in app:LumaClockKit/Sources/LumaClockCore/ClockTicker.swift */ = {isa = PBXBuildFile; fileRef = 8091A9B0D7FC366B51CF27DD /* ClockTicker.swift */; };
-		AA8F458C3B8A3678F9F39E4E /* ColorPalette.swift in app:LumaClockKit/Sources/LumaClockCore/ColorPalette.swift */ = {isa = PBXBuildFile; fileRef = 1AF67E9F0EDA08645BFE2523 /* ColorPalette.swift */; };
-		3000E27493132C0336B9BA3B /* L10n.swift in app:LumaClockKit/Sources/LumaClockCore/L10n.swift */ = {isa = PBXBuildFile; fileRef = 311A3720338E68D294A1976B /* L10n.swift */; };
-		7AD10ADDB08AA06F4FBA86DE /* LiveActivity.swift in app:LumaClockKit/Sources/LumaClockCore/LiveActivity.swift */ = {isa = PBXBuildFile; fileRef = 23714BD930D677F470B92AE7 /* LiveActivity.swift */; };
-		A022E3F4ED3894666635156D /* PlatformTypes.swift in app:LumaClockKit/Sources/LumaClockCore/PlatformTypes.swift */ = {isa = PBXBuildFile; fileRef = 8B2F66E25052C3338BE89089 /* PlatformTypes.swift */; };
-		8103F3988E7256DD713F80BB /* RGBAColor.swift in app:LumaClockKit/Sources/LumaClockCore/RGBAColor.swift */ = {isa = PBXBuildFile; fileRef = 759195268C56F0FA53D6C85D /* RGBAColor.swift */; };
-		878FF37B2FADB26A25B8084F /* ResizeGeometry.swift in app:LumaClockKit/Sources/LumaClockCore/ResizeGeometry.swift */ = {isa = PBXBuildFile; fileRef = 4009BEBD14241E10CD0A5C57 /* ResizeGeometry.swift */; };
-		68772AB9D5C327F97BBD3B8F /* SavedStyle.swift in app:LumaClockKit/Sources/LumaClockCore/SavedStyle.swift */ = {isa = PBXBuildFile; fileRef = C8B849EF8E40C4BBF24F7F5C /* SavedStyle.swift */; };
-		51BA81AB4201F7552DB9FCDE /* SystemFontCatalog.swift in app:LumaClockKit/Sources/LumaClockCore/SystemFontCatalog.swift */ = {isa = PBXBuildFile; fileRef = A53210392F88E89A921EA3C4 /* SystemFontCatalog.swift */; };
-		C029DE9A2C8E98C34E0031D4 /* BrandMarkView.swift in app:LumaClockKit/Sources/LumaClockUI/BrandMarkView.swift */ = {isa = PBXBuildFile; fileRef = 9A359B5EA8EBCA65FF58AD12 /* BrandMarkView.swift */; };
-		8AC4F7909BB7A96A5BEA2B2C /* ClockFaceView.swift in app:LumaClockKit/Sources/LumaClockUI/ClockFaceView.swift */ = {isa = PBXBuildFile; fileRef = 71329587B25D2112C92B1A29 /* ClockFaceView.swift */; };
-		B81473079D8BA376E48D41FB /* IOSStrings.swift in app:LumaClockKit/Sources/LumaClockUI/IOSStrings.swift */ = {isa = PBXBuildFile; fileRef = 22CB6BF16E7EFF7E07D26B23 /* IOSStrings.swift */; };
-		94A54867A63828904B32DC38 /* LiveClockFace.swift in app:LumaClockKit/Sources/LumaClockUI/LiveClockFace.swift */ = {isa = PBXBuildFile; fileRef = 9ECD9DBABA02DAA82A8BC7D5 /* LiveClockFace.swift */; };
-		65FF07A5C80005B351CCF18B /* Palette.swift in app:LumaClockKit/Sources/LumaClockUI/Palette.swift */ = {isa = PBXBuildFile; fileRef = A7099B31CAA519B80FF95DE2 /* Palette.swift */; };
-		012C8116C166E6B77D32DEA2 /* PlatformFont+SwiftUI.swift in app:LumaClockKit/Sources/LumaClockUI/PlatformFont+SwiftUI.swift */ = {isa = PBXBuildFile; fileRef = FEE16275DCA3599A5DEB5C9F /* PlatformFont+SwiftUI.swift */; };
-		B276EFC2457788471A420DAC /* PreviewBackdrop.swift in app:LumaClockKit/Sources/LumaClockUI/PreviewBackdrop.swift */ = {isa = PBXBuildFile; fileRef = 63E12E880AE315C2C59396A0 /* PreviewBackdrop.swift */; };
-		362A96237DAB865B73E3E296 /* ClockLiveActivity.swift in widget:LumaClockWidget/ClockLiveActivity.swift */ = {isa = PBXBuildFile; fileRef = A19B2E50A0189C63F9217F1E /* ClockLiveActivity.swift */; };
-		C201116A48D4971401755323 /* ClockStyleEntity.swift in widget:LumaClockWidget/ClockStyleEntity.swift */ = {isa = PBXBuildFile; fileRef = C6434BB74362F066F7011C84 /* ClockStyleEntity.swift */; };
-		864A3F8335C6AB929975A4F5 /* ClockTimelineProvider.swift in widget:LumaClockWidget/ClockTimelineProvider.swift */ = {isa = PBXBuildFile; fileRef = 8848223238EBC1B4C0EBB0F4 /* ClockTimelineProvider.swift */; };
-		62020A3513B8CAF30437BE28 /* ClockWidget.swift in widget:LumaClockWidget/ClockWidget.swift */ = {isa = PBXBuildFile; fileRef = 6D3D1CC30D3AB8FCE29312FE /* ClockWidget.swift */; };
-		4CB33C5B8F48D8D1AF5863DA /* LumaClockWidgetBundle.swift in widget:LumaClockWidget/LumaClockWidgetBundle.swift */ = {isa = PBXBuildFile; fileRef = 86F0AAB32E3D1104D844BCC2 /* LumaClockWidgetBundle.swift */; };
-		AC8A284B357AB55356F53988 /* AppInfo.swift in widget:LumaClockKit/Sources/LumaClockCore/AppInfo.swift */ = {isa = PBXBuildFile; fileRef = F194F07E84CFFDF09513723A /* AppInfo.swift */; };
-		2BC8E4512DFB0AA25768973A /* BrandIconRenderer.swift in widget:LumaClockKit/Sources/LumaClockCore/BrandIconRenderer.swift */ = {isa = PBXBuildFile; fileRef = 8E85E1F28A81C899F4B48A24 /* BrandIconRenderer.swift */; };
-		39C20326693095575CA55ACD /* ClockBrandMark.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockBrandMark.swift */ = {isa = PBXBuildFile; fileRef = 7AA9A16B74ABFEF429559038 /* ClockBrandMark.swift */; };
-		A53ED818047A17FCC272702C /* ClockFaceScene.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockFaceScene.swift */ = {isa = PBXBuildFile; fileRef = 33D20EA678BB4E538D40A338 /* ClockFaceScene.swift */; };
-		B202066D7762E0D2E245F1A6 /* ClockFont.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockFont.swift */ = {isa = PBXBuildFile; fileRef = 3CFBFC3858074E9E691E709D /* ClockFont.swift */; };
-		24215FB8E56224C78DE293CC /* ClockFormatter.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockFormatter.swift */ = {isa = PBXBuildFile; fileRef = 4BD67F0FCC75E5794DEE9BCB /* ClockFormatter.swift */; };
-		343501F983A631EFFD805C5C /* ClockPosition.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockPosition.swift */ = {isa = PBXBuildFile; fileRef = 4C2EA4846EB9D0C586DAD9D1 /* ClockPosition.swift */; };
-		FB4322BC9204A2DA1B065D79 /* ClockPreferences.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockPreferences.swift */ = {isa = PBXBuildFile; fileRef = E36B88B935715319929E372B /* ClockPreferences.swift */; };
-		DF7F14EA1366AC62DF5E5F87 /* ClockPreset.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockPreset.swift */ = {isa = PBXBuildFile; fileRef = 071D706AD2E7EB9F26A34D47 /* ClockPreset.swift */; };
-		1509E812186B5BA90E73584A /* ClockStore.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockStore.swift */ = {isa = PBXBuildFile; fileRef = 080504001D5DC3B78DACC6F3 /* ClockStore.swift */; };
-		CE5E5779FFB1B1A049898917 /* ClockTicker.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockTicker.swift */ = {isa = PBXBuildFile; fileRef = 8091A9B0D7FC366B51CF27DD /* ClockTicker.swift */; };
-		901B276B13132890F5BC7C9A /* ColorPalette.swift in widget:LumaClockKit/Sources/LumaClockCore/ColorPalette.swift */ = {isa = PBXBuildFile; fileRef = 1AF67E9F0EDA08645BFE2523 /* ColorPalette.swift */; };
-		FB0992AC9A80EA34FFFBE569 /* L10n.swift in widget:LumaClockKit/Sources/LumaClockCore/L10n.swift */ = {isa = PBXBuildFile; fileRef = 311A3720338E68D294A1976B /* L10n.swift */; };
-		23A698BD4828DE69C404F359 /* LiveActivity.swift in widget:LumaClockKit/Sources/LumaClockCore/LiveActivity.swift */ = {isa = PBXBuildFile; fileRef = 23714BD930D677F470B92AE7 /* LiveActivity.swift */; };
-		D41BEB30F8A542CB3B9F1625 /* PlatformTypes.swift in widget:LumaClockKit/Sources/LumaClockCore/PlatformTypes.swift */ = {isa = PBXBuildFile; fileRef = 8B2F66E25052C3338BE89089 /* PlatformTypes.swift */; };
-		D90A8D5956EFFD59970E8BE7 /* RGBAColor.swift in widget:LumaClockKit/Sources/LumaClockCore/RGBAColor.swift */ = {isa = PBXBuildFile; fileRef = 759195268C56F0FA53D6C85D /* RGBAColor.swift */; };
-		2A194DA8CB272588398AD2C9 /* ResizeGeometry.swift in widget:LumaClockKit/Sources/LumaClockCore/ResizeGeometry.swift */ = {isa = PBXBuildFile; fileRef = 4009BEBD14241E10CD0A5C57 /* ResizeGeometry.swift */; };
-		105F438329249A97323EA862 /* SavedStyle.swift in widget:LumaClockKit/Sources/LumaClockCore/SavedStyle.swift */ = {isa = PBXBuildFile; fileRef = C8B849EF8E40C4BBF24F7F5C /* SavedStyle.swift */; };
-		53DA621867D27EA369241218 /* SystemFontCatalog.swift in widget:LumaClockKit/Sources/LumaClockCore/SystemFontCatalog.swift */ = {isa = PBXBuildFile; fileRef = A53210392F88E89A921EA3C4 /* SystemFontCatalog.swift */; };
-		AB3B77CCDD3298D96CCEA20C /* BrandMarkView.swift in widget:LumaClockKit/Sources/LumaClockUI/BrandMarkView.swift */ = {isa = PBXBuildFile; fileRef = 9A359B5EA8EBCA65FF58AD12 /* BrandMarkView.swift */; };
-		99D27D104F3C834A608E1D9A /* ClockFaceView.swift in widget:LumaClockKit/Sources/LumaClockUI/ClockFaceView.swift */ = {isa = PBXBuildFile; fileRef = 71329587B25D2112C92B1A29 /* ClockFaceView.swift */; };
-		63E37F24968632C00B95C196 /* IOSStrings.swift in widget:LumaClockKit/Sources/LumaClockUI/IOSStrings.swift */ = {isa = PBXBuildFile; fileRef = 22CB6BF16E7EFF7E07D26B23 /* IOSStrings.swift */; };
-		CF922D382CF2DEE811F3FE12 /* LiveClockFace.swift in widget:LumaClockKit/Sources/LumaClockUI/LiveClockFace.swift */ = {isa = PBXBuildFile; fileRef = 9ECD9DBABA02DAA82A8BC7D5 /* LiveClockFace.swift */; };
-		4756DACAF1BC0F237E7DE9F1 /* Palette.swift in widget:LumaClockKit/Sources/LumaClockUI/Palette.swift */ = {isa = PBXBuildFile; fileRef = A7099B31CAA519B80FF95DE2 /* Palette.swift */; };
-		542D21FA9312D42EA002F60C /* PlatformFont+SwiftUI.swift in widget:LumaClockKit/Sources/LumaClockUI/PlatformFont+SwiftUI.swift */ = {isa = PBXBuildFile; fileRef = FEE16275DCA3599A5DEB5C9F /* PlatformFont+SwiftUI.swift */; };
-		3AA2A6E0E1EDFE6DEC06940E /* PreviewBackdrop.swift in widget:LumaClockKit/Sources/LumaClockUI/PreviewBackdrop.swift */ = {isa = PBXBuildFile; fileRef = 63E12E880AE315C2C59396A0 /* PreviewBackdrop.swift */; };
-		A1CC51D21F93D68E9E188738 /* BrandMarkTests.swift in tests:LumaClockTests/BrandMarkTests.swift */ = {isa = PBXBuildFile; fileRef = 39108481EEEBD8C4F396CB87 /* BrandMarkTests.swift */; };
-		09D37FDF36A8B294BB84DE9A /* ClockFormatterTests.swift in tests:LumaClockTests/ClockFormatterTests.swift */ = {isa = PBXBuildFile; fileRef = 3BF78C8E373DB2BEBC0D2640 /* ClockFormatterTests.swift */; };
-		3D2369346EE6F9DFF4DE9FC1 /* ClockPositionTests.swift in tests:LumaClockTests/ClockPositionTests.swift */ = {isa = PBXBuildFile; fileRef = C34966024CCAE0BE5CFC6057 /* ClockPositionTests.swift */; };
-		43DCB895D47134A2E9B6F8CA /* ClockPreferencesTests.swift in tests:LumaClockTests/ClockPreferencesTests.swift */ = {isa = PBXBuildFile; fileRef = 6397FEB2F150BF3AC273E6D4 /* ClockPreferencesTests.swift */; };
-		512FC6EBC6D2DBA4B28367DB /* ResizeGeometryTests.swift in tests:LumaClockTests/ResizeGeometryTests.swift */ = {isa = PBXBuildFile; fileRef = BB77A88F0D70F57B751B80EA /* ResizeGeometryTests.swift */; };
-		86F4983CA21396E39E5E285C /* Assets.xcassets in app-resources:LumaClock/Assets.xcassets */ = {isa = PBXBuildFile; fileRef = 4F4EA522513B002D1DCE89D5 /* Assets.xcassets */; };
+		012C8116C166E6B77D32DEA2 /* PlatformFont+SwiftUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEE16275DCA3599A5DEB5C9F /* PlatformFont+SwiftUI.swift */; };
+		09D37FDF36A8B294BB84DE9A /* ClockFormatterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BF78C8E373DB2BEBC0D2640 /* ClockFormatterTests.swift */; };
+		105F438329249A97323EA862 /* SavedStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8B849EF8E40C4BBF24F7F5C /* SavedStyle.swift */; };
+		1343C59A92012E5C357DC1EE /* ClockTicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8091A9B0D7FC366B51CF27DD /* ClockTicker.swift */; };
 		1387C59E939B26B972B67523 /* LumaClockWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3E351A1F5EE8F5EB6E5C32FC /* LumaClockWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		1509E812186B5BA90E73584A /* ClockStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080504001D5DC3B78DACC6F3 /* ClockStore.swift */; };
+		1F741F32E4638C498ED2DE9B /* ClockFaceScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33D20EA678BB4E538D40A338 /* ClockFaceScene.swift */; };
+		23A698BD4828DE69C404F359 /* LiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23714BD930D677F470B92AE7 /* LiveActivity.swift */; };
+		24215FB8E56224C78DE293CC /* ClockFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BD67F0FCC75E5794DEE9BCB /* ClockFormatter.swift */; };
+		27436EDF2D2F0F5B35D45CFA /* ClockPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = E36B88B935715319929E372B /* ClockPreferences.swift */; };
+		2A194DA8CB272588398AD2C9 /* ResizeGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4009BEBD14241E10CD0A5C57 /* ResizeGeometry.swift */; };
+		2BC8E4512DFB0AA25768973A /* BrandIconRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E85E1F28A81C899F4B48A24 /* BrandIconRenderer.swift */; };
+		2CEC6C5DC286B07847DE0358 /* TypographyTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EA5363E71ADC3BB1F0277EB /* TypographyTabView.swift */; };
+		3000E27493132C0336B9BA3B /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 311A3720338E68D294A1976B /* L10n.swift */; };
+		343501F983A631EFFD805C5C /* ClockPosition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C2EA4846EB9D0C586DAD9D1 /* ClockPosition.swift */; };
+		362A96237DAB865B73E3E296 /* ClockLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = A19B2E50A0189C63F9217F1E /* ClockLiveActivity.swift */; };
+		36BA9333361C874C5D83E638 /* ClockPreset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 071D706AD2E7EB9F26A34D47 /* ClockPreset.swift */; };
+		39C20326693095575CA55ACD /* ClockBrandMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AA9A16B74ABFEF429559038 /* ClockBrandMark.swift */; };
+		3AA2A6E0E1EDFE6DEC06940E /* PreviewBackdrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63E12E880AE315C2C59396A0 /* PreviewBackdrop.swift */; };
+		3D2369346EE6F9DFF4DE9FC1 /* ClockPositionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C34966024CCAE0BE5CFC6057 /* ClockPositionTests.swift */; };
+		42DDDC8AC88CBDDB5A892D7B /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = E627B9DCBAD75FBD73C50A51 /* Components.swift */; };
+		43DCB895D47134A2E9B6F8CA /* ClockPreferencesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6397FEB2F150BF3AC273E6D4 /* ClockPreferencesTests.swift */; };
+		46C24311B39CDF904EBB0F34 /* LumaClockApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90AB60E16F3465133D087E72 /* LumaClockApp.swift */; };
+		4756DACAF1BC0F237E7DE9F1 /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7099B31CAA519B80FF95DE2 /* Palette.swift */; };
+		47D1459472AEED2A1B618BD8 /* StylePreviewCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6C9AD3F07A26369B12020D3 /* StylePreviewCard.swift */; };
+		4CB33C5B8F48D8D1AF5863DA /* LumaClockWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86F0AAB32E3D1104D844BCC2 /* LumaClockWidgetBundle.swift */; };
+		4D08547BFCDCD66F644A97C4 /* AppInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = F194F07E84CFFDF09513723A /* AppInfo.swift */; };
+		512FC6EBC6D2DBA4B28367DB /* ResizeGeometryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB77A88F0D70F57B751B80EA /* ResizeGeometryTests.swift */; };
+		51BA81AB4201F7552DB9FCDE /* SystemFontCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = A53210392F88E89A921EA3C4 /* SystemFontCatalog.swift */; };
+		53DA621867D27EA369241218 /* SystemFontCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = A53210392F88E89A921EA3C4 /* SystemFontCatalog.swift */; };
+		542D21FA9312D42EA002F60C /* PlatformFont+SwiftUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEE16275DCA3599A5DEB5C9F /* PlatformFont+SwiftUI.swift */; };
+		57E0E481410AE9DB7A438714 /* ClockFont.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CFBFC3858074E9E691E709D /* ClockFont.swift */; };
+		59EDE15A72687C21873C63D9 /* SystemFontPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3D4AF9D3DA1A9C87C86C842 /* SystemFontPickerView.swift */; };
+		62020A3513B8CAF30437BE28 /* ClockWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D3D1CC30D3AB8FCE29312FE /* ClockWidget.swift */; };
+		621E9DD0138491857668C8E8 /* MoreTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CB180C10C9B6212BBAB9186 /* MoreTabView.swift */; };
+		63E37F24968632C00B95C196 /* IOSStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22CB6BF16E7EFF7E07D26B23 /* IOSStrings.swift */; };
+		65FF07A5C80005B351CCF18B /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7099B31CAA519B80FF95DE2 /* Palette.swift */; };
+		68772AB9D5C327F97BBD3B8F /* SavedStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8B849EF8E40C4BBF24F7F5C /* SavedStyle.swift */; };
+		77DE7FCBA379817E7C40A2EF /* AppearanceTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A3BB27F553586D65609C853 /* AppearanceTabView.swift */; };
+		7AD10ADDB08AA06F4FBA86DE /* LiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23714BD930D677F470B92AE7 /* LiveActivity.swift */; };
+		8103F3988E7256DD713F80BB /* RGBAColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 759195268C56F0FA53D6C85D /* RGBAColor.swift */; };
+		83BA511EBCA78D588B7BE58D /* BrandIconRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E85E1F28A81C899F4B48A24 /* BrandIconRenderer.swift */; };
+		864A3F8335C6AB929975A4F5 /* ClockTimelineProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8848223238EBC1B4C0EBB0F4 /* ClockTimelineProvider.swift */; };
+		86F4983CA21396E39E5E285C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4F4EA522513B002D1DCE89D5 /* Assets.xcassets */; };
+		878FF37B2FADB26A25B8084F /* ResizeGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4009BEBD14241E10CD0A5C57 /* ResizeGeometry.swift */; };
+		8AC4F7909BB7A96A5BEA2B2C /* ClockFaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71329587B25D2112C92B1A29 /* ClockFaceView.swift */; };
+		901B276B13132890F5BC7C9A /* ColorPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AF67E9F0EDA08645BFE2523 /* ColorPalette.swift */; };
+		94A54867A63828904B32DC38 /* LiveClockFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ECD9DBABA02DAA82A8BC7D5 /* LiveClockFace.swift */; };
+		99D27D104F3C834A608E1D9A /* ClockFaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71329587B25D2112C92B1A29 /* ClockFaceView.swift */; };
+		A022E3F4ED3894666635156D /* PlatformTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B2F66E25052C3338BE89089 /* PlatformTypes.swift */; };
+		A1CC51D21F93D68E9E188738 /* BrandMarkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39108481EEEBD8C4F396CB87 /* BrandMarkTests.swift */; };
+		A53ED818047A17FCC272702C /* ClockFaceScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33D20EA678BB4E538D40A338 /* ClockFaceScene.swift */; };
+		A56AA771639E6B28EC8E282B /* ClockTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB4A108C2C36FD0CB1A3A673 /* ClockTabView.swift */; };
+		A9E2B74B3681A149FA17D8BC /* SaveStyleSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64A38B3925F46EABDD0BC6B0 /* SaveStyleSheet.swift */; };
+		AA8F458C3B8A3678F9F39E4E /* ColorPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AF67E9F0EDA08645BFE2523 /* ColorPalette.swift */; };
+		AB3B77CCDD3298D96CCEA20C /* BrandMarkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A359B5EA8EBCA65FF58AD12 /* BrandMarkView.swift */; };
+		AC8A284B357AB55356F53988 /* AppInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = F194F07E84CFFDF09513723A /* AppInfo.swift */; };
+		AF00BAE1E8BCFFE19D0F49D6 /* ClockPosition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C2EA4846EB9D0C586DAD9D1 /* ClockPosition.swift */; };
+		B202066D7762E0D2E245F1A6 /* ClockFont.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CFBFC3858074E9E691E709D /* ClockFont.swift */; };
+		B276EFC2457788471A420DAC /* PreviewBackdrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63E12E880AE315C2C59396A0 /* PreviewBackdrop.swift */; };
+		B81473079D8BA376E48D41FB /* IOSStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22CB6BF16E7EFF7E07D26B23 /* IOSStrings.swift */; };
+		C029DE9A2C8E98C34E0031D4 /* BrandMarkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A359B5EA8EBCA65FF58AD12 /* BrandMarkView.swift */; };
+		C201116A48D4971401755323 /* ClockStyleEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6434BB74362F066F7011C84 /* ClockStyleEntity.swift */; };
+		CC5B65006F5C9A66907F9E87 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 637BB35C6FA3A7FC7E41CDDC /* RootView.swift */; };
+		CDB8776BE5D8818D2D7E3E7E /* SyncCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39481AA7D0C527B067E65E2F /* SyncCoordinator.swift */; };
+		CE5E5779FFB1B1A049898917 /* ClockTicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8091A9B0D7FC366B51CF27DD /* ClockTicker.swift */; };
+		CF922D382CF2DEE811F3FE12 /* LiveClockFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ECD9DBABA02DAA82A8BC7D5 /* LiveClockFace.swift */; };
+		D41BEB30F8A542CB3B9F1625 /* PlatformTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B2F66E25052C3338BE89089 /* PlatformTypes.swift */; };
+		D90A8D5956EFFD59970E8BE7 /* RGBAColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 759195268C56F0FA53D6C85D /* RGBAColor.swift */; };
+		DA3A2BAC576EE1A759360D35 /* ColorEditorSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98EDF8D94B29EDE73206B0FE /* ColorEditorSheet.swift */; };
+		DAD9BFF10F35203FC44734D5 /* LiveActivityController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D75241DE9015692B8E9B126A /* LiveActivityController.swift */; };
+		DF7F14EA1366AC62DF5E5F87 /* ClockPreset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 071D706AD2E7EB9F26A34D47 /* ClockPreset.swift */; };
+		F2E00C9048BE17E3F17ECBBF /* TimeTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 578BD2ED1A7591ECD3C5D876 /* TimeTabView.swift */; };
+		F726DE5F2F5E2E41A54F1E52 /* ClockBrandMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AA9A16B74ABFEF429559038 /* ClockBrandMark.swift */; };
+		FAB2661F852B30AA89972FEE /* ClockFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BD67F0FCC75E5794DEE9BCB /* ClockFormatter.swift */; };
+		FB0992AC9A80EA34FFFBE569 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 311A3720338E68D294A1976B /* L10n.swift */; };
+		FB4322BC9204A2DA1B065D79 /* ClockPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = E36B88B935715319929E372B /* ClockPreferences.swift */; };
+		FD461B3D8F35BC9ED71994D4 /* ClockStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080504001D5DC3B78DACC6F3 /* ClockStore.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		739A6A3F4C1C3074278D4186 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 0661F517A86C8F5C87C0EDBA;
-			remoteInfo = LumaClockWidget;
-		};
 		34FD9F0AAB104332F3EE3348 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
@@ -102,99 +95,106 @@
 			remoteGlobalIDString = E3435DDA2687639586BF0B70;
 			remoteInfo = LumaClock;
 		};
+		739A6A3F4C1C3074278D4186 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0661F517A86C8F5C87C0EDBA;
+			remoteInfo = LumaClockWidget;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		496AF46EC2762DDF91F78F13 = {
+		496AF46EC2762DDF91F78F13 /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
 			files = (
 				1387C59E939B26B972B67523 /* LumaClockWidget.appex in Embed Foundation Extensions */,
 			);
-			dstPath = "";
-			dstSubfolderSpec = 13;
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		374471B735C784D2F80A8A36 /* LumaClock-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; includeInIndex = 1; path = "LumaClock-Info.plist"; sourceTree = "<group>"; };
-		1B910EE2E84211B4DB46290C /* LumaClock.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; includeInIndex = 1; path = LumaClock.entitlements; sourceTree = "<group>"; };
-		E47E93183E533C705C7AAA9E /* LumaClockWidget-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; includeInIndex = 1; path = "LumaClockWidget-Info.plist"; sourceTree = "<group>"; };
-		9A0FCE396B46B02EFBE620CB /* LumaClockWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; includeInIndex = 1; path = LumaClockWidget.entitlements; sourceTree = "<group>"; };
-		6A3BB27F553586D65609C853 /* AppearanceTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = AppearanceTabView.swift; sourceTree = "<group>"; };
-		4F4EA522513B002D1DCE89D5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; includeInIndex = 1; path = Assets.xcassets; sourceTree = "<group>"; };
-		EB4A108C2C36FD0CB1A3A673 /* ClockTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockTabView.swift; sourceTree = "<group>"; };
-		98EDF8D94B29EDE73206B0FE /* ColorEditorSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ColorEditorSheet.swift; sourceTree = "<group>"; };
-		E627B9DCBAD75FBD73C50A51 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = Components.swift; sourceTree = "<group>"; };
-		D75241DE9015692B8E9B126A /* LiveActivityController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = LiveActivityController.swift; sourceTree = "<group>"; };
-		90AB60E16F3465133D087E72 /* LumaClockApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = LumaClockApp.swift; sourceTree = "<group>"; };
-		4CB180C10C9B6212BBAB9186 /* MoreTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = MoreTabView.swift; sourceTree = "<group>"; };
-		637BB35C6FA3A7FC7E41CDDC /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = RootView.swift; sourceTree = "<group>"; };
-		64A38B3925F46EABDD0BC6B0 /* SaveStyleSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = SaveStyleSheet.swift; sourceTree = "<group>"; };
-		B6C9AD3F07A26369B12020D3 /* StylePreviewCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = StylePreviewCard.swift; sourceTree = "<group>"; };
-		39481AA7D0C527B067E65E2F /* SyncCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = SyncCoordinator.swift; sourceTree = "<group>"; };
-		E3D4AF9D3DA1A9C87C86C842 /* SystemFontPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = SystemFontPickerView.swift; sourceTree = "<group>"; };
-		578BD2ED1A7591ECD3C5D876 /* TimeTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = TimeTabView.swift; sourceTree = "<group>"; };
-		8EA5363E71ADC3BB1F0277EB /* TypographyTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = TypographyTabView.swift; sourceTree = "<group>"; };
-		F194F07E84CFFDF09513723A /* AppInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = AppInfo.swift; sourceTree = "<group>"; };
-		8E85E1F28A81C899F4B48A24 /* BrandIconRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = BrandIconRenderer.swift; sourceTree = "<group>"; };
-		7AA9A16B74ABFEF429559038 /* ClockBrandMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockBrandMark.swift; sourceTree = "<group>"; };
-		33D20EA678BB4E538D40A338 /* ClockFaceScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockFaceScene.swift; sourceTree = "<group>"; };
-		3CFBFC3858074E9E691E709D /* ClockFont.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockFont.swift; sourceTree = "<group>"; };
-		4BD67F0FCC75E5794DEE9BCB /* ClockFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockFormatter.swift; sourceTree = "<group>"; };
-		4C2EA4846EB9D0C586DAD9D1 /* ClockPosition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockPosition.swift; sourceTree = "<group>"; };
-		E36B88B935715319929E372B /* ClockPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockPreferences.swift; sourceTree = "<group>"; };
-		071D706AD2E7EB9F26A34D47 /* ClockPreset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockPreset.swift; sourceTree = "<group>"; };
-		080504001D5DC3B78DACC6F3 /* ClockStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockStore.swift; sourceTree = "<group>"; };
-		8091A9B0D7FC366B51CF27DD /* ClockTicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockTicker.swift; sourceTree = "<group>"; };
-		1AF67E9F0EDA08645BFE2523 /* ColorPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ColorPalette.swift; sourceTree = "<group>"; };
-		311A3720338E68D294A1976B /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = L10n.swift; sourceTree = "<group>"; };
-		23714BD930D677F470B92AE7 /* LiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = LiveActivity.swift; sourceTree = "<group>"; };
-		8B2F66E25052C3338BE89089 /* PlatformTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = PlatformTypes.swift; sourceTree = "<group>"; };
-		759195268C56F0FA53D6C85D /* RGBAColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = RGBAColor.swift; sourceTree = "<group>"; };
-		4009BEBD14241E10CD0A5C57 /* ResizeGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ResizeGeometry.swift; sourceTree = "<group>"; };
-		C8B849EF8E40C4BBF24F7F5C /* SavedStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = SavedStyle.swift; sourceTree = "<group>"; };
-		A53210392F88E89A921EA3C4 /* SystemFontCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = SystemFontCatalog.swift; sourceTree = "<group>"; };
-		9A359B5EA8EBCA65FF58AD12 /* BrandMarkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = BrandMarkView.swift; sourceTree = "<group>"; };
-		71329587B25D2112C92B1A29 /* ClockFaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockFaceView.swift; sourceTree = "<group>"; };
-		22CB6BF16E7EFF7E07D26B23 /* IOSStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = IOSStrings.swift; sourceTree = "<group>"; };
-		9ECD9DBABA02DAA82A8BC7D5 /* LiveClockFace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = LiveClockFace.swift; sourceTree = "<group>"; };
-		A7099B31CAA519B80FF95DE2 /* Palette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = Palette.swift; sourceTree = "<group>"; };
-		FEE16275DCA3599A5DEB5C9F /* PlatformFont+SwiftUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = "PlatformFont+SwiftUI.swift"; sourceTree = "<group>"; };
-		63E12E880AE315C2C59396A0 /* PreviewBackdrop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = PreviewBackdrop.swift; sourceTree = "<group>"; };
-		39108481EEEBD8C4F396CB87 /* BrandMarkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = BrandMarkTests.swift; sourceTree = "<group>"; };
-		3BF78C8E373DB2BEBC0D2640 /* ClockFormatterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockFormatterTests.swift; sourceTree = "<group>"; };
-		C34966024CCAE0BE5CFC6057 /* ClockPositionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockPositionTests.swift; sourceTree = "<group>"; };
-		6397FEB2F150BF3AC273E6D4 /* ClockPreferencesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockPreferencesTests.swift; sourceTree = "<group>"; };
-		BB77A88F0D70F57B751B80EA /* ResizeGeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ResizeGeometryTests.swift; sourceTree = "<group>"; };
-		A19B2E50A0189C63F9217F1E /* ClockLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockLiveActivity.swift; sourceTree = "<group>"; };
-		C6434BB74362F066F7011C84 /* ClockStyleEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockStyleEntity.swift; sourceTree = "<group>"; };
-		8848223238EBC1B4C0EBB0F4 /* ClockTimelineProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockTimelineProvider.swift; sourceTree = "<group>"; };
-		6D3D1CC30D3AB8FCE29312FE /* ClockWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockWidget.swift; sourceTree = "<group>"; };
-		86F0AAB32E3D1104D844BCC2 /* LumaClockWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = LumaClockWidgetBundle.swift; sourceTree = "<group>"; };
-		AA017760A07651B72BC3EC78 /* LumaClock.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LumaClock.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		071D706AD2E7EB9F26A34D47 /* ClockPreset.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClockPreset.swift; sourceTree = "<group>"; };
+		080504001D5DC3B78DACC6F3 /* ClockStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClockStore.swift; sourceTree = "<group>"; };
+		1AF67E9F0EDA08645BFE2523 /* ColorPalette.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ColorPalette.swift; sourceTree = "<group>"; };
+		1B910EE2E84211B4DB46290C /* LumaClock.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = LumaClock.entitlements; sourceTree = "<group>"; };
+		22CB6BF16E7EFF7E07D26B23 /* IOSStrings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = IOSStrings.swift; sourceTree = "<group>"; };
+		23714BD930D677F470B92AE7 /* LiveActivity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveActivity.swift; sourceTree = "<group>"; };
+		311A3720338E68D294A1976B /* L10n.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
+		33D20EA678BB4E538D40A338 /* ClockFaceScene.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClockFaceScene.swift; sourceTree = "<group>"; };
+		374471B735C784D2F80A8A36 /* LumaClock-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "LumaClock-Info.plist"; sourceTree = "<group>"; };
+		39108481EEEBD8C4F396CB87 /* BrandMarkTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BrandMarkTests.swift; sourceTree = "<group>"; };
+		39481AA7D0C527B067E65E2F /* SyncCoordinator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncCoordinator.swift; sourceTree = "<group>"; };
+		3BF78C8E373DB2BEBC0D2640 /* ClockFormatterTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClockFormatterTests.swift; sourceTree = "<group>"; };
+		3CFBFC3858074E9E691E709D /* ClockFont.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClockFont.swift; sourceTree = "<group>"; };
 		3E351A1F5EE8F5EB6E5C32FC /* LumaClockWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LumaClockWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		4009BEBD14241E10CD0A5C57 /* ResizeGeometry.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ResizeGeometry.swift; sourceTree = "<group>"; };
 		4A73A61CEF6723B0BAA55D32 /* LumaClockTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LumaClockTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4BD67F0FCC75E5794DEE9BCB /* ClockFormatter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClockFormatter.swift; sourceTree = "<group>"; };
+		4C2EA4846EB9D0C586DAD9D1 /* ClockPosition.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClockPosition.swift; sourceTree = "<group>"; };
+		4CB180C10C9B6212BBAB9186 /* MoreTabView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MoreTabView.swift; sourceTree = "<group>"; };
+		4F4EA522513B002D1DCE89D5 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		578BD2ED1A7591ECD3C5D876 /* TimeTabView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TimeTabView.swift; sourceTree = "<group>"; };
+		637BB35C6FA3A7FC7E41CDDC /* RootView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		6397FEB2F150BF3AC273E6D4 /* ClockPreferencesTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClockPreferencesTests.swift; sourceTree = "<group>"; };
+		63E12E880AE315C2C59396A0 /* PreviewBackdrop.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PreviewBackdrop.swift; sourceTree = "<group>"; };
+		64A38B3925F46EABDD0BC6B0 /* SaveStyleSheet.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SaveStyleSheet.swift; sourceTree = "<group>"; };
+		6A3BB27F553586D65609C853 /* AppearanceTabView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppearanceTabView.swift; sourceTree = "<group>"; };
+		6D3D1CC30D3AB8FCE29312FE /* ClockWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClockWidget.swift; sourceTree = "<group>"; };
+		71329587B25D2112C92B1A29 /* ClockFaceView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClockFaceView.swift; sourceTree = "<group>"; };
+		759195268C56F0FA53D6C85D /* RGBAColor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RGBAColor.swift; sourceTree = "<group>"; };
+		7AA9A16B74ABFEF429559038 /* ClockBrandMark.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClockBrandMark.swift; sourceTree = "<group>"; };
+		8091A9B0D7FC366B51CF27DD /* ClockTicker.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClockTicker.swift; sourceTree = "<group>"; };
+		86F0AAB32E3D1104D844BCC2 /* LumaClockWidgetBundle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LumaClockWidgetBundle.swift; sourceTree = "<group>"; };
+		8848223238EBC1B4C0EBB0F4 /* ClockTimelineProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClockTimelineProvider.swift; sourceTree = "<group>"; };
+		8B2F66E25052C3338BE89089 /* PlatformTypes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PlatformTypes.swift; sourceTree = "<group>"; };
+		8E85E1F28A81C899F4B48A24 /* BrandIconRenderer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BrandIconRenderer.swift; sourceTree = "<group>"; };
+		8EA5363E71ADC3BB1F0277EB /* TypographyTabView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TypographyTabView.swift; sourceTree = "<group>"; };
+		90AB60E16F3465133D087E72 /* LumaClockApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LumaClockApp.swift; sourceTree = "<group>"; };
+		98EDF8D94B29EDE73206B0FE /* ColorEditorSheet.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ColorEditorSheet.swift; sourceTree = "<group>"; };
+		9A0FCE396B46B02EFBE620CB /* LumaClockWidget.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = LumaClockWidget.entitlements; sourceTree = "<group>"; };
+		9A359B5EA8EBCA65FF58AD12 /* BrandMarkView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BrandMarkView.swift; sourceTree = "<group>"; };
+		9ECD9DBABA02DAA82A8BC7D5 /* LiveClockFace.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveClockFace.swift; sourceTree = "<group>"; };
+		A19B2E50A0189C63F9217F1E /* ClockLiveActivity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClockLiveActivity.swift; sourceTree = "<group>"; };
+		A53210392F88E89A921EA3C4 /* SystemFontCatalog.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SystemFontCatalog.swift; sourceTree = "<group>"; };
+		A7099B31CAA519B80FF95DE2 /* Palette.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Palette.swift; sourceTree = "<group>"; };
+		AA017760A07651B72BC3EC78 /* LumaClock.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LumaClock.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B6C9AD3F07A26369B12020D3 /* StylePreviewCard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StylePreviewCard.swift; sourceTree = "<group>"; };
+		BB77A88F0D70F57B751B80EA /* ResizeGeometryTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ResizeGeometryTests.swift; sourceTree = "<group>"; };
+		C34966024CCAE0BE5CFC6057 /* ClockPositionTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClockPositionTests.swift; sourceTree = "<group>"; };
+		C6434BB74362F066F7011C84 /* ClockStyleEntity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClockStyleEntity.swift; sourceTree = "<group>"; };
+		C8B849EF8E40C4BBF24F7F5C /* SavedStyle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SavedStyle.swift; sourceTree = "<group>"; };
+		D75241DE9015692B8E9B126A /* LiveActivityController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveActivityController.swift; sourceTree = "<group>"; };
+		E36B88B935715319929E372B /* ClockPreferences.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClockPreferences.swift; sourceTree = "<group>"; };
+		E3D4AF9D3DA1A9C87C86C842 /* SystemFontPickerView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SystemFontPickerView.swift; sourceTree = "<group>"; };
+		E47E93183E533C705C7AAA9E /* LumaClockWidget-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "LumaClockWidget-Info.plist"; sourceTree = "<group>"; };
+		E627B9DCBAD75FBD73C50A51 /* Components.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		EB4A108C2C36FD0CB1A3A673 /* ClockTabView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClockTabView.swift; sourceTree = "<group>"; };
+		F194F07E84CFFDF09513723A /* AppInfo.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppInfo.swift; sourceTree = "<group>"; };
+		FEE16275DCA3599A5DEB5C9F /* PlatformFont+SwiftUI.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "PlatformFont+SwiftUI.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		6EFAB1ECC0D092E20FE51FCD = {
+		11EF39465FB5B37CF41E367D /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		11EF39465FB5B37CF41E367D = {
+		35F1006C97E0D485FB4F1132 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		35F1006C97E0D485FB4F1132 = {
+		6EFAB1ECC0D092E20FE51FCD /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -204,62 +204,29 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		518DA81DB9B99529C0C0AEBE /* None */ = {
+		1728C16C4BC1293E3A6A0237 /* LumaClockUI */ = {
 			isa = PBXGroup;
 			children = (
-				D4D9E7EA089DFC86F82A3966 /* LumaClock */,
-				D2304AC4DA572C4AFEAE4EEC /* LumaClockWidget */,
-				D86F42D185A5DA3F4A975519 /* LumaClockKit */,
-				9EBD4333B2CB9657AE537225 /* LumaClockTests */,
-				BD13AA3ACFF3D0C2ED6E4720 /* Config */,
-				2F3A6B1E78F896718625FF06 /* Products */,
+				9A359B5EA8EBCA65FF58AD12 /* BrandMarkView.swift */,
+				71329587B25D2112C92B1A29 /* ClockFaceView.swift */,
+				22CB6BF16E7EFF7E07D26B23 /* IOSStrings.swift */,
+				9ECD9DBABA02DAA82A8BC7D5 /* LiveClockFace.swift */,
+				A7099B31CAA519B80FF95DE2 /* Palette.swift */,
+				FEE16275DCA3599A5DEB5C9F /* PlatformFont+SwiftUI.swift */,
+				63E12E880AE315C2C59396A0 /* PreviewBackdrop.swift */,
 			);
+			name = LumaClockUI;
+			path = Sources/LumaClockUI;
 			sourceTree = "<group>";
 		};
-		D4D9E7EA089DFC86F82A3966 /* LumaClock */ = {
+		2F3A6B1E78F896718625FF06 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				6A3BB27F553586D65609C853 /* AppearanceTabView.swift */,
-				EB4A108C2C36FD0CB1A3A673 /* ClockTabView.swift */,
-				98EDF8D94B29EDE73206B0FE /* ColorEditorSheet.swift */,
-				E627B9DCBAD75FBD73C50A51 /* Components.swift */,
-				D75241DE9015692B8E9B126A /* LiveActivityController.swift */,
-				90AB60E16F3465133D087E72 /* LumaClockApp.swift */,
-				4CB180C10C9B6212BBAB9186 /* MoreTabView.swift */,
-				637BB35C6FA3A7FC7E41CDDC /* RootView.swift */,
-				64A38B3925F46EABDD0BC6B0 /* SaveStyleSheet.swift */,
-				B6C9AD3F07A26369B12020D3 /* StylePreviewCard.swift */,
-				39481AA7D0C527B067E65E2F /* SyncCoordinator.swift */,
-				E3D4AF9D3DA1A9C87C86C842 /* SystemFontPickerView.swift */,
-				578BD2ED1A7591ECD3C5D876 /* TimeTabView.swift */,
-				8EA5363E71ADC3BB1F0277EB /* TypographyTabView.swift */,
-				4F4EA522513B002D1DCE89D5 /* Assets.xcassets */,
+				AA017760A07651B72BC3EC78 /* LumaClock.app */,
+				3E351A1F5EE8F5EB6E5C32FC /* LumaClockWidget.appex */,
+				4A73A61CEF6723B0BAA55D32 /* LumaClockTests.xctest */,
 			);
-			name = LumaClock;
-			path = LumaClock;
-			sourceTree = "<group>";
-		};
-		D2304AC4DA572C4AFEAE4EEC /* LumaClockWidget */ = {
-			isa = PBXGroup;
-			children = (
-				A19B2E50A0189C63F9217F1E /* ClockLiveActivity.swift */,
-				C6434BB74362F066F7011C84 /* ClockStyleEntity.swift */,
-				8848223238EBC1B4C0EBB0F4 /* ClockTimelineProvider.swift */,
-				6D3D1CC30D3AB8FCE29312FE /* ClockWidget.swift */,
-				86F0AAB32E3D1104D844BCC2 /* LumaClockWidgetBundle.swift */,
-			);
-			name = LumaClockWidget;
-			path = LumaClockWidget;
-			sourceTree = "<group>";
-		};
-		D86F42D185A5DA3F4A975519 /* LumaClockKit */ = {
-			isa = PBXGroup;
-			children = (
-				4FCC47D504811FD45C6D0E46 /* LumaClockCore */,
-				1728C16C4BC1293E3A6A0237 /* LumaClockUI */,
-			);
-			name = LumaClockKit;
-			path = LumaClockKit;
+			name = Products;
 			sourceTree = "<group>";
 		};
 		4FCC47D504811FD45C6D0E46 /* LumaClockCore */ = {
@@ -289,19 +256,16 @@
 			path = Sources/LumaClockCore;
 			sourceTree = "<group>";
 		};
-		1728C16C4BC1293E3A6A0237 /* LumaClockUI */ = {
+		518DA81DB9B99529C0C0AEBE = {
 			isa = PBXGroup;
 			children = (
-				9A359B5EA8EBCA65FF58AD12 /* BrandMarkView.swift */,
-				71329587B25D2112C92B1A29 /* ClockFaceView.swift */,
-				22CB6BF16E7EFF7E07D26B23 /* IOSStrings.swift */,
-				9ECD9DBABA02DAA82A8BC7D5 /* LiveClockFace.swift */,
-				A7099B31CAA519B80FF95DE2 /* Palette.swift */,
-				FEE16275DCA3599A5DEB5C9F /* PlatformFont+SwiftUI.swift */,
-				63E12E880AE315C2C59396A0 /* PreviewBackdrop.swift */,
+				D4D9E7EA089DFC86F82A3966 /* LumaClock */,
+				D2304AC4DA572C4AFEAE4EEC /* LumaClockWidget */,
+				D86F42D185A5DA3F4A975519 /* LumaClockKit */,
+				9EBD4333B2CB9657AE537225 /* LumaClockTests */,
+				BD13AA3ACFF3D0C2ED6E4720 /* Config */,
+				2F3A6B1E78F896718625FF06 /* Products */,
 			);
-			name = LumaClockUI;
-			path = Sources/LumaClockUI;
 			sourceTree = "<group>";
 		};
 		9EBD4333B2CB9657AE537225 /* LumaClockTests */ = {
@@ -313,7 +277,6 @@
 				6397FEB2F150BF3AC273E6D4 /* ClockPreferencesTests.swift */,
 				BB77A88F0D70F57B751B80EA /* ResizeGeometryTests.swift */,
 			);
-			name = LumaClockTests;
 			path = LumaClockTests;
 			sourceTree = "<group>";
 		};
@@ -325,42 +288,55 @@
 				1B910EE2E84211B4DB46290C /* LumaClock.entitlements */,
 				9A0FCE396B46B02EFBE620CB /* LumaClockWidget.entitlements */,
 			);
-			name = Config;
 			path = Config;
 			sourceTree = "<group>";
 		};
-		2F3A6B1E78F896718625FF06 /* Products */ = {
+		D2304AC4DA572C4AFEAE4EEC /* LumaClockWidget */ = {
 			isa = PBXGroup;
 			children = (
-				AA017760A07651B72BC3EC78 /* LumaClock.app */,
-				3E351A1F5EE8F5EB6E5C32FC /* LumaClockWidget.appex */,
-				4A73A61CEF6723B0BAA55D32 /* LumaClockTests.xctest */,
+				A19B2E50A0189C63F9217F1E /* ClockLiveActivity.swift */,
+				C6434BB74362F066F7011C84 /* ClockStyleEntity.swift */,
+				8848223238EBC1B4C0EBB0F4 /* ClockTimelineProvider.swift */,
+				6D3D1CC30D3AB8FCE29312FE /* ClockWidget.swift */,
+				86F0AAB32E3D1104D844BCC2 /* LumaClockWidgetBundle.swift */,
 			);
-			name = Products;
+			path = LumaClockWidget;
+			sourceTree = "<group>";
+		};
+		D4D9E7EA089DFC86F82A3966 /* LumaClock */ = {
+			isa = PBXGroup;
+			children = (
+				6A3BB27F553586D65609C853 /* AppearanceTabView.swift */,
+				EB4A108C2C36FD0CB1A3A673 /* ClockTabView.swift */,
+				98EDF8D94B29EDE73206B0FE /* ColorEditorSheet.swift */,
+				E627B9DCBAD75FBD73C50A51 /* Components.swift */,
+				D75241DE9015692B8E9B126A /* LiveActivityController.swift */,
+				90AB60E16F3465133D087E72 /* LumaClockApp.swift */,
+				4CB180C10C9B6212BBAB9186 /* MoreTabView.swift */,
+				637BB35C6FA3A7FC7E41CDDC /* RootView.swift */,
+				64A38B3925F46EABDD0BC6B0 /* SaveStyleSheet.swift */,
+				B6C9AD3F07A26369B12020D3 /* StylePreviewCard.swift */,
+				39481AA7D0C527B067E65E2F /* SyncCoordinator.swift */,
+				E3D4AF9D3DA1A9C87C86C842 /* SystemFontPickerView.swift */,
+				578BD2ED1A7591ECD3C5D876 /* TimeTabView.swift */,
+				8EA5363E71ADC3BB1F0277EB /* TypographyTabView.swift */,
+				4F4EA522513B002D1DCE89D5 /* Assets.xcassets */,
+			);
+			path = LumaClock;
+			sourceTree = "<group>";
+		};
+		D86F42D185A5DA3F4A975519 /* LumaClockKit */ = {
+			isa = PBXGroup;
+			children = (
+				4FCC47D504811FD45C6D0E46 /* LumaClockCore */,
+				1728C16C4BC1293E3A6A0237 /* LumaClockUI */,
+			);
+			path = LumaClockKit;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		E3435DDA2687639586BF0B70 /* LumaClock */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 1D97B77EAD2380603A3F2A82 /* Build configuration list for PBXNativeTarget "LumaClock" */;
-			buildPhases = (
-				4821909E9BF9E73E471FEA84 /* Sources */,
-				6EFAB1ECC0D092E20FE51FCD /* Frameworks */,
-				F667297ED3AB90EAC07798D4 /* Resources */,
-				496AF46EC2762DDF91F78F13 /* Embed Foundation Extensions */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				51706C2E79528CC907140437 /* PBXTargetDependency */,
-			);
-			name = LumaClock;
-			productName = LumaClock;
-			productReference = AA017760A07651B72BC3EC78 /* LumaClock.app */;
-			productType = "com.apple.product-type.application";
-		};
 		0661F517A86C8F5C87C0EDBA /* LumaClockWidget */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 8B429FCF8E65333911689421 /* Build configuration list for PBXNativeTarget "LumaClockWidget" */;
@@ -396,6 +372,25 @@
 			productReference = 4A73A61CEF6723B0BAA55D32 /* LumaClockTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		E3435DDA2687639586BF0B70 /* LumaClock */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1D97B77EAD2380603A3F2A82 /* Build configuration list for PBXNativeTarget "LumaClock" */;
+			buildPhases = (
+				4821909E9BF9E73E471FEA84 /* Sources */,
+				6EFAB1ECC0D092E20FE51FCD /* Frameworks */,
+				F667297ED3AB90EAC07798D4 /* Resources */,
+				496AF46EC2762DDF91F78F13 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				51706C2E79528CC907140437 /* PBXTargetDependency */,
+			);
+			name = LumaClock;
+			productName = LumaClock;
+			productReference = AA017760A07651B72BC3EC78 /* LumaClock.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -404,17 +399,17 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2700;
-				LastUpgradeCheck = 2700;
+				LastUpgradeCheck = 2730;
 				TargetAttributes = {
-					E3435DDA2687639586BF0B70 = {
-						CreatedOnToolsVersion = 27.0;
-					};
 					0661F517A86C8F5C87C0EDBA = {
 						CreatedOnToolsVersion = 27.0;
 					};
 					A700229C3AC2DAE057FE5B27 = {
 						CreatedOnToolsVersion = 27.0;
 						TestTargetID = E3435DDA2687639586BF0B70;
+					};
+					E3435DDA2687639586BF0B70 = {
+						CreatedOnToolsVersion = 27.0;
 					};
 				};
 			};
@@ -439,144 +434,227 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		F667297ED3AB90EAC07798D4 = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				86F4983CA21396E39E5E285C /* Assets.xcassets in app-resources:LumaClock/Assets.xcassets */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		B56E96530BC9DC2EBA288692 = {
+		6D500EBBE8103AB1D9AC843C /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		6D500EBBE8103AB1D9AC843C = {
+		B56E96530BC9DC2EBA288692 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F667297ED3AB90EAC07798D4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				86F4983CA21396E39E5E285C /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		4821909E9BF9E73E471FEA84 = {
+		37A859133C5B7A49CE597D35 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				77DE7FCBA379817E7C40A2EF /* AppearanceTabView.swift in app:LumaClock/AppearanceTabView.swift */,
-				A56AA771639E6B28EC8E282B /* ClockTabView.swift in app:LumaClock/ClockTabView.swift */,
-				DA3A2BAC576EE1A759360D35 /* ColorEditorSheet.swift in app:LumaClock/ColorEditorSheet.swift */,
-				42DDDC8AC88CBDDB5A892D7B /* Components.swift in app:LumaClock/Components.swift */,
-				DAD9BFF10F35203FC44734D5 /* LiveActivityController.swift in app:LumaClock/LiveActivityController.swift */,
-				46C24311B39CDF904EBB0F34 /* LumaClockApp.swift in app:LumaClock/LumaClockApp.swift */,
-				621E9DD0138491857668C8E8 /* MoreTabView.swift in app:LumaClock/MoreTabView.swift */,
-				CC5B65006F5C9A66907F9E87 /* RootView.swift in app:LumaClock/RootView.swift */,
-				A9E2B74B3681A149FA17D8BC /* SaveStyleSheet.swift in app:LumaClock/SaveStyleSheet.swift */,
-				47D1459472AEED2A1B618BD8 /* StylePreviewCard.swift in app:LumaClock/StylePreviewCard.swift */,
-				CDB8776BE5D8818D2D7E3E7E /* SyncCoordinator.swift in app:LumaClock/SyncCoordinator.swift */,
-				59EDE15A72687C21873C63D9 /* SystemFontPickerView.swift in app:LumaClock/SystemFontPickerView.swift */,
-				F2E00C9048BE17E3F17ECBBF /* TimeTabView.swift in app:LumaClock/TimeTabView.swift */,
-				2CEC6C5DC286B07847DE0358 /* TypographyTabView.swift in app:LumaClock/TypographyTabView.swift */,
-				4D08547BFCDCD66F644A97C4 /* AppInfo.swift in app:LumaClockKit/Sources/LumaClockCore/AppInfo.swift */,
-				83BA511EBCA78D588B7BE58D /* BrandIconRenderer.swift in app:LumaClockKit/Sources/LumaClockCore/BrandIconRenderer.swift */,
-				F726DE5F2F5E2E41A54F1E52 /* ClockBrandMark.swift in app:LumaClockKit/Sources/LumaClockCore/ClockBrandMark.swift */,
-				1F741F32E4638C498ED2DE9B /* ClockFaceScene.swift in app:LumaClockKit/Sources/LumaClockCore/ClockFaceScene.swift */,
-				57E0E481410AE9DB7A438714 /* ClockFont.swift in app:LumaClockKit/Sources/LumaClockCore/ClockFont.swift */,
-				FAB2661F852B30AA89972FEE /* ClockFormatter.swift in app:LumaClockKit/Sources/LumaClockCore/ClockFormatter.swift */,
-				AF00BAE1E8BCFFE19D0F49D6 /* ClockPosition.swift in app:LumaClockKit/Sources/LumaClockCore/ClockPosition.swift */,
-				27436EDF2D2F0F5B35D45CFA /* ClockPreferences.swift in app:LumaClockKit/Sources/LumaClockCore/ClockPreferences.swift */,
-				36BA9333361C874C5D83E638 /* ClockPreset.swift in app:LumaClockKit/Sources/LumaClockCore/ClockPreset.swift */,
-				FD461B3D8F35BC9ED71994D4 /* ClockStore.swift in app:LumaClockKit/Sources/LumaClockCore/ClockStore.swift */,
-				1343C59A92012E5C357DC1EE /* ClockTicker.swift in app:LumaClockKit/Sources/LumaClockCore/ClockTicker.swift */,
-				AA8F458C3B8A3678F9F39E4E /* ColorPalette.swift in app:LumaClockKit/Sources/LumaClockCore/ColorPalette.swift */,
-				3000E27493132C0336B9BA3B /* L10n.swift in app:LumaClockKit/Sources/LumaClockCore/L10n.swift */,
-				7AD10ADDB08AA06F4FBA86DE /* LiveActivity.swift in app:LumaClockKit/Sources/LumaClockCore/LiveActivity.swift */,
-				A022E3F4ED3894666635156D /* PlatformTypes.swift in app:LumaClockKit/Sources/LumaClockCore/PlatformTypes.swift */,
-				8103F3988E7256DD713F80BB /* RGBAColor.swift in app:LumaClockKit/Sources/LumaClockCore/RGBAColor.swift */,
-				878FF37B2FADB26A25B8084F /* ResizeGeometry.swift in app:LumaClockKit/Sources/LumaClockCore/ResizeGeometry.swift */,
-				68772AB9D5C327F97BBD3B8F /* SavedStyle.swift in app:LumaClockKit/Sources/LumaClockCore/SavedStyle.swift */,
-				51BA81AB4201F7552DB9FCDE /* SystemFontCatalog.swift in app:LumaClockKit/Sources/LumaClockCore/SystemFontCatalog.swift */,
-				C029DE9A2C8E98C34E0031D4 /* BrandMarkView.swift in app:LumaClockKit/Sources/LumaClockUI/BrandMarkView.swift */,
-				8AC4F7909BB7A96A5BEA2B2C /* ClockFaceView.swift in app:LumaClockKit/Sources/LumaClockUI/ClockFaceView.swift */,
-				B81473079D8BA376E48D41FB /* IOSStrings.swift in app:LumaClockKit/Sources/LumaClockUI/IOSStrings.swift */,
-				94A54867A63828904B32DC38 /* LiveClockFace.swift in app:LumaClockKit/Sources/LumaClockUI/LiveClockFace.swift */,
-				65FF07A5C80005B351CCF18B /* Palette.swift in app:LumaClockKit/Sources/LumaClockUI/Palette.swift */,
-				012C8116C166E6B77D32DEA2 /* PlatformFont+SwiftUI.swift in app:LumaClockKit/Sources/LumaClockUI/PlatformFont+SwiftUI.swift */,
-				B276EFC2457788471A420DAC /* PreviewBackdrop.swift in app:LumaClockKit/Sources/LumaClockUI/PreviewBackdrop.swift */,
+				362A96237DAB865B73E3E296 /* ClockLiveActivity.swift in Sources */,
+				C201116A48D4971401755323 /* ClockStyleEntity.swift in Sources */,
+				864A3F8335C6AB929975A4F5 /* ClockTimelineProvider.swift in Sources */,
+				62020A3513B8CAF30437BE28 /* ClockWidget.swift in Sources */,
+				4CB33C5B8F48D8D1AF5863DA /* LumaClockWidgetBundle.swift in Sources */,
+				AC8A284B357AB55356F53988 /* AppInfo.swift in Sources */,
+				2BC8E4512DFB0AA25768973A /* BrandIconRenderer.swift in Sources */,
+				39C20326693095575CA55ACD /* ClockBrandMark.swift in Sources */,
+				A53ED818047A17FCC272702C /* ClockFaceScene.swift in Sources */,
+				B202066D7762E0D2E245F1A6 /* ClockFont.swift in Sources */,
+				24215FB8E56224C78DE293CC /* ClockFormatter.swift in Sources */,
+				343501F983A631EFFD805C5C /* ClockPosition.swift in Sources */,
+				FB4322BC9204A2DA1B065D79 /* ClockPreferences.swift in Sources */,
+				DF7F14EA1366AC62DF5E5F87 /* ClockPreset.swift in Sources */,
+				1509E812186B5BA90E73584A /* ClockStore.swift in Sources */,
+				CE5E5779FFB1B1A049898917 /* ClockTicker.swift in Sources */,
+				901B276B13132890F5BC7C9A /* ColorPalette.swift in Sources */,
+				FB0992AC9A80EA34FFFBE569 /* L10n.swift in Sources */,
+				23A698BD4828DE69C404F359 /* LiveActivity.swift in Sources */,
+				D41BEB30F8A542CB3B9F1625 /* PlatformTypes.swift in Sources */,
+				D90A8D5956EFFD59970E8BE7 /* RGBAColor.swift in Sources */,
+				2A194DA8CB272588398AD2C9 /* ResizeGeometry.swift in Sources */,
+				105F438329249A97323EA862 /* SavedStyle.swift in Sources */,
+				53DA621867D27EA369241218 /* SystemFontCatalog.swift in Sources */,
+				AB3B77CCDD3298D96CCEA20C /* BrandMarkView.swift in Sources */,
+				99D27D104F3C834A608E1D9A /* ClockFaceView.swift in Sources */,
+				63E37F24968632C00B95C196 /* IOSStrings.swift in Sources */,
+				CF922D382CF2DEE811F3FE12 /* LiveClockFace.swift in Sources */,
+				4756DACAF1BC0F237E7DE9F1 /* Palette.swift in Sources */,
+				542D21FA9312D42EA002F60C /* PlatformFont+SwiftUI.swift in Sources */,
+				3AA2A6E0E1EDFE6DEC06940E /* PreviewBackdrop.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		37A859133C5B7A49CE597D35 = {
+		4821909E9BF9E73E471FEA84 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				362A96237DAB865B73E3E296 /* ClockLiveActivity.swift in widget:LumaClockWidget/ClockLiveActivity.swift */,
-				C201116A48D4971401755323 /* ClockStyleEntity.swift in widget:LumaClockWidget/ClockStyleEntity.swift */,
-				864A3F8335C6AB929975A4F5 /* ClockTimelineProvider.swift in widget:LumaClockWidget/ClockTimelineProvider.swift */,
-				62020A3513B8CAF30437BE28 /* ClockWidget.swift in widget:LumaClockWidget/ClockWidget.swift */,
-				4CB33C5B8F48D8D1AF5863DA /* LumaClockWidgetBundle.swift in widget:LumaClockWidget/LumaClockWidgetBundle.swift */,
-				AC8A284B357AB55356F53988 /* AppInfo.swift in widget:LumaClockKit/Sources/LumaClockCore/AppInfo.swift */,
-				2BC8E4512DFB0AA25768973A /* BrandIconRenderer.swift in widget:LumaClockKit/Sources/LumaClockCore/BrandIconRenderer.swift */,
-				39C20326693095575CA55ACD /* ClockBrandMark.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockBrandMark.swift */,
-				A53ED818047A17FCC272702C /* ClockFaceScene.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockFaceScene.swift */,
-				B202066D7762E0D2E245F1A6 /* ClockFont.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockFont.swift */,
-				24215FB8E56224C78DE293CC /* ClockFormatter.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockFormatter.swift */,
-				343501F983A631EFFD805C5C /* ClockPosition.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockPosition.swift */,
-				FB4322BC9204A2DA1B065D79 /* ClockPreferences.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockPreferences.swift */,
-				DF7F14EA1366AC62DF5E5F87 /* ClockPreset.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockPreset.swift */,
-				1509E812186B5BA90E73584A /* ClockStore.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockStore.swift */,
-				CE5E5779FFB1B1A049898917 /* ClockTicker.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockTicker.swift */,
-				901B276B13132890F5BC7C9A /* ColorPalette.swift in widget:LumaClockKit/Sources/LumaClockCore/ColorPalette.swift */,
-				FB0992AC9A80EA34FFFBE569 /* L10n.swift in widget:LumaClockKit/Sources/LumaClockCore/L10n.swift */,
-				23A698BD4828DE69C404F359 /* LiveActivity.swift in widget:LumaClockKit/Sources/LumaClockCore/LiveActivity.swift */,
-				D41BEB30F8A542CB3B9F1625 /* PlatformTypes.swift in widget:LumaClockKit/Sources/LumaClockCore/PlatformTypes.swift */,
-				D90A8D5956EFFD59970E8BE7 /* RGBAColor.swift in widget:LumaClockKit/Sources/LumaClockCore/RGBAColor.swift */,
-				2A194DA8CB272588398AD2C9 /* ResizeGeometry.swift in widget:LumaClockKit/Sources/LumaClockCore/ResizeGeometry.swift */,
-				105F438329249A97323EA862 /* SavedStyle.swift in widget:LumaClockKit/Sources/LumaClockCore/SavedStyle.swift */,
-				53DA621867D27EA369241218 /* SystemFontCatalog.swift in widget:LumaClockKit/Sources/LumaClockCore/SystemFontCatalog.swift */,
-				AB3B77CCDD3298D96CCEA20C /* BrandMarkView.swift in widget:LumaClockKit/Sources/LumaClockUI/BrandMarkView.swift */,
-				99D27D104F3C834A608E1D9A /* ClockFaceView.swift in widget:LumaClockKit/Sources/LumaClockUI/ClockFaceView.swift */,
-				63E37F24968632C00B95C196 /* IOSStrings.swift in widget:LumaClockKit/Sources/LumaClockUI/IOSStrings.swift */,
-				CF922D382CF2DEE811F3FE12 /* LiveClockFace.swift in widget:LumaClockKit/Sources/LumaClockUI/LiveClockFace.swift */,
-				4756DACAF1BC0F237E7DE9F1 /* Palette.swift in widget:LumaClockKit/Sources/LumaClockUI/Palette.swift */,
-				542D21FA9312D42EA002F60C /* PlatformFont+SwiftUI.swift in widget:LumaClockKit/Sources/LumaClockUI/PlatformFont+SwiftUI.swift */,
-				3AA2A6E0E1EDFE6DEC06940E /* PreviewBackdrop.swift in widget:LumaClockKit/Sources/LumaClockUI/PreviewBackdrop.swift */,
+				77DE7FCBA379817E7C40A2EF /* AppearanceTabView.swift in Sources */,
+				A56AA771639E6B28EC8E282B /* ClockTabView.swift in Sources */,
+				DA3A2BAC576EE1A759360D35 /* ColorEditorSheet.swift in Sources */,
+				42DDDC8AC88CBDDB5A892D7B /* Components.swift in Sources */,
+				DAD9BFF10F35203FC44734D5 /* LiveActivityController.swift in Sources */,
+				46C24311B39CDF904EBB0F34 /* LumaClockApp.swift in Sources */,
+				621E9DD0138491857668C8E8 /* MoreTabView.swift in Sources */,
+				CC5B65006F5C9A66907F9E87 /* RootView.swift in Sources */,
+				A9E2B74B3681A149FA17D8BC /* SaveStyleSheet.swift in Sources */,
+				47D1459472AEED2A1B618BD8 /* StylePreviewCard.swift in Sources */,
+				CDB8776BE5D8818D2D7E3E7E /* SyncCoordinator.swift in Sources */,
+				59EDE15A72687C21873C63D9 /* SystemFontPickerView.swift in Sources */,
+				F2E00C9048BE17E3F17ECBBF /* TimeTabView.swift in Sources */,
+				2CEC6C5DC286B07847DE0358 /* TypographyTabView.swift in Sources */,
+				4D08547BFCDCD66F644A97C4 /* AppInfo.swift in Sources */,
+				83BA511EBCA78D588B7BE58D /* BrandIconRenderer.swift in Sources */,
+				F726DE5F2F5E2E41A54F1E52 /* ClockBrandMark.swift in Sources */,
+				1F741F32E4638C498ED2DE9B /* ClockFaceScene.swift in Sources */,
+				57E0E481410AE9DB7A438714 /* ClockFont.swift in Sources */,
+				FAB2661F852B30AA89972FEE /* ClockFormatter.swift in Sources */,
+				AF00BAE1E8BCFFE19D0F49D6 /* ClockPosition.swift in Sources */,
+				27436EDF2D2F0F5B35D45CFA /* ClockPreferences.swift in Sources */,
+				36BA9333361C874C5D83E638 /* ClockPreset.swift in Sources */,
+				FD461B3D8F35BC9ED71994D4 /* ClockStore.swift in Sources */,
+				1343C59A92012E5C357DC1EE /* ClockTicker.swift in Sources */,
+				AA8F458C3B8A3678F9F39E4E /* ColorPalette.swift in Sources */,
+				3000E27493132C0336B9BA3B /* L10n.swift in Sources */,
+				7AD10ADDB08AA06F4FBA86DE /* LiveActivity.swift in Sources */,
+				A022E3F4ED3894666635156D /* PlatformTypes.swift in Sources */,
+				8103F3988E7256DD713F80BB /* RGBAColor.swift in Sources */,
+				878FF37B2FADB26A25B8084F /* ResizeGeometry.swift in Sources */,
+				68772AB9D5C327F97BBD3B8F /* SavedStyle.swift in Sources */,
+				51BA81AB4201F7552DB9FCDE /* SystemFontCatalog.swift in Sources */,
+				C029DE9A2C8E98C34E0031D4 /* BrandMarkView.swift in Sources */,
+				8AC4F7909BB7A96A5BEA2B2C /* ClockFaceView.swift in Sources */,
+				B81473079D8BA376E48D41FB /* IOSStrings.swift in Sources */,
+				94A54867A63828904B32DC38 /* LiveClockFace.swift in Sources */,
+				65FF07A5C80005B351CCF18B /* Palette.swift in Sources */,
+				012C8116C166E6B77D32DEA2 /* PlatformFont+SwiftUI.swift in Sources */,
+				B276EFC2457788471A420DAC /* PreviewBackdrop.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		D3B6D4B6799995BE6A7BCB75 = {
+		D3B6D4B6799995BE6A7BCB75 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A1CC51D21F93D68E9E188738 /* BrandMarkTests.swift in tests:LumaClockTests/BrandMarkTests.swift */,
-				09D37FDF36A8B294BB84DE9A /* ClockFormatterTests.swift in tests:LumaClockTests/ClockFormatterTests.swift */,
-				3D2369346EE6F9DFF4DE9FC1 /* ClockPositionTests.swift in tests:LumaClockTests/ClockPositionTests.swift */,
-				43DCB895D47134A2E9B6F8CA /* ClockPreferencesTests.swift in tests:LumaClockTests/ClockPreferencesTests.swift */,
-				512FC6EBC6D2DBA4B28367DB /* ResizeGeometryTests.swift in tests:LumaClockTests/ResizeGeometryTests.swift */,
+				A1CC51D21F93D68E9E188738 /* BrandMarkTests.swift in Sources */,
+				09D37FDF36A8B294BB84DE9A /* ClockFormatterTests.swift in Sources */,
+				3D2369346EE6F9DFF4DE9FC1 /* ClockPositionTests.swift in Sources */,
+				43DCB895D47134A2E9B6F8CA /* ClockPreferencesTests.swift in Sources */,
+				512FC6EBC6D2DBA4B28367DB /* ResizeGeometryTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		51706C2E79528CC907140437 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 0661F517A86C8F5C87C0EDBA /* LumaClockWidget */;
-			targetProxy = 739A6A3F4C1C3074278D4186 /* PBXContainerItemProxy */;
-		};
 		4B28E826828125D7A3C2BDBC /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = E3435DDA2687639586BF0B70 /* LumaClock */;
 			targetProxy = 34FD9F0AAB104332F3EE3348 /* PBXContainerItemProxy */;
 		};
+		51706C2E79528CC907140437 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0661F517A86C8F5C87C0EDBA /* LumaClockWidget */;
+			targetProxy = 739A6A3F4C1C3074278D4186 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		0615050D04BD2DC4E6CFFAFF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/LumaClock.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 5LGHD6FGD7;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/LumaClock-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lumaclock.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		2400F71B974292CB576F1869 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/LumaClockWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 5LGHD6FGD7;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/LumaClockWidget-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lumaclock.app.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		2761849A6D0E26CA4E1817A1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/LumaClock.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 5LGHD6FGD7;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/LumaClock-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lumaclock.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		3B9DBBBF25E35C4FAE79C30C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 5LGHD6FGD7;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lumaclock.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LumaClock.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LumaClock";
+			};
+			name = Release;
+		};
 		4A43692AD8BCEEB8B727C85B /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -586,6 +664,24 @@
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -599,11 +695,18 @@
 					"DEBUG=1",
 					"$(inherited)",
 				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_SWIFT_FLAGS = "-disable-sandbox";
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_STRICT_CONCURRENCY = minimal;
@@ -621,6 +724,24 @@
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -628,60 +749,23 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				OTHER_SWIFT_FLAGS = "-disable-sandbox";
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_STRICT_CONCURRENCY = minimal;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		0615050D04BD2DC4E6CFFAFF /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = Config/LumaClock.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = Config/LumaClock-Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.lumaclock.app;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-			};
-			name = Debug;
-		};
-		2761849A6D0E26CA4E1817A1 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = Config/LumaClock.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = Config/LumaClock-Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.lumaclock.app;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
 			name = Release;
 		};
@@ -692,9 +776,9 @@
 				CODE_SIGN_ENTITLEMENTS = Config/LumaClockWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 5LGHD6FGD7;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = Config/LumaClockWidget-Info.plist;
+				INFOPLIST_FILE = "Config/LumaClockWidget-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -707,29 +791,6 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
 			name = Debug;
-		};
-		2400F71B974292CB576F1869 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_ENTITLEMENTS = Config/LumaClockWidget.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = Config/LumaClockWidget-Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.lumaclock.app.widget;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SKIP_INSTALL = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-			};
-			name = Release;
 		};
 		FC45C70AF9BBBC9692F6FCD0 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -737,7 +798,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 5LGHD6FGD7;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.lumaclock.app.tests;
@@ -747,35 +808,19 @@
 			};
 			name = Debug;
 		};
-		3B9DBBBF25E35C4FAE79C30C /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.lumaclock.app.tests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LumaClock.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LumaClock";
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		1F4E3D13C2320EDA50221924 /* Build configuration list for project */ = {
+		0F471B4923D46E58DCE40A0E /* Build configuration list for PBXNativeTarget "LumaClockTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				4A43692AD8BCEEB8B727C85B /* Debug */,
-				C28449456A5A705A7479770B /* Release */,
+				FC45C70AF9BBBC9692F6FCD0 /* Debug */,
+				3B9DBBBF25E35C4FAE79C30C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		1D97B77EAD2380603A3F2A82 /* Build configuration list for app */ = {
+		1D97B77EAD2380603A3F2A82 /* Build configuration list for PBXNativeTarget "LumaClock" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				0615050D04BD2DC4E6CFFAFF /* Debug */,
@@ -784,20 +829,20 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		8B429FCF8E65333911689421 /* Build configuration list for widget */ = {
+		1F4E3D13C2320EDA50221924 /* Build configuration list for PBXProject "LumaClock" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				F6BAC4A516C70E3DCDCADAFC /* Debug */,
-				2400F71B974292CB576F1869 /* Release */,
+				4A43692AD8BCEEB8B727C85B /* Debug */,
+				C28449456A5A705A7479770B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		0F471B4923D46E58DCE40A0E /* Build configuration list for tests */ = {
+		8B429FCF8E65333911689421 /* Build configuration list for PBXNativeTarget "LumaClockWidget" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				FC45C70AF9BBBC9692F6FCD0 /* Debug */,
-				3B9DBBBF25E35C4FAE79C30C /* Release */,
+				F6BAC4A516C70E3DCDCADAFC /* Debug */,
+				2400F71B974292CB576F1869 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -16,13 +16,13 @@ icon:
 project:
 	python3 scripts/generate_xcodeproj.py
 
-## Build the app, widget extension and test bundle for the simulator.
-build: project
+## Build the app, widget extension and test bundle for the simulator (run `make project` after changing sources).
+build:
 	xcodebuild -project LumaClock.xcodeproj -scheme LumaClock \
 		-destination '$(DESTINATION)' -derivedDataPath $(DERIVED) build
 
-## Run the unit tests inside the iOS Simulator.
-test: project
+## Run the unit tests inside the iOS Simulator (run `make project` after changing sources).
+test:
 	xcodebuild -project LumaClock.xcodeproj -scheme LumaClock \
 		-destination '$(DESTINATION)' -derivedDataPath $(DERIVED) test
 
