@@ -7,26 +7,15 @@ import LumaClockUI
 
 // MARK: - Home Screen
 
+/// Home Screen face: ticking seconds come from the system-updated timer text inside
+/// `TickingClockFace`, so the widget keeps counting every second between timeline
+/// refreshes. The backdrop follows the system light / dark appearance.
 struct HomeScreenClockView: View {
     let entry: ClockEntry
 
     var body: some View {
-        let preferences = entry.preferences
-        let backdrop = PreviewBackdrop(textIsDark: preferences.textColor.isDark)
-        GeometryReader { geometry in
-            ZStack {
-                PreviewBackdropView(backdrop)
-                StaticClockFace(
-                    preferences: preferences,
-                    date: entry.date,
-                    fittedSize: CGSize(
-                        width: max(1, geometry.size.width - 12),
-                        height: max(1, geometry.size.height - 12)
-                    )
-                )
-            }
-            .frame(width: geometry.size.width, height: geometry.size.height)
-        }
+        TickingClockFace(preferences: entry.preferences, referenceDate: entry.date)
+            .padding(6)
     }
 }
 
@@ -36,22 +25,15 @@ struct AccessoryCircularView: View {
     let entry: ClockEntry
 
     var body: some View {
-        let preferences = entry.preferences
-        let display = ClockFormatter.display(for: entry.date, preferences: preferences)
         ZStack {
             AccessoryWidgetBackground()
-            VStack(spacing: -1) {
-                Text("\(display.hour):\(display.minute)")
-                    .font(.platform(preferences.font(size: 16, weight: .semibold)))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.45)
-                if preferences.showSeconds {
-                    Text(display.second)
-                        .font(.platform(preferences.font(size: 10, weight: .medium)))
-                        .foregroundStyle(.secondary)
-                        .monospacedDigit()
-                }
-            }
+            TickingClockText(
+                preferences: entry.preferences,
+                referenceDate: entry.date,
+                fontSize: 15,
+                tint: .primary
+            )
+            .minimumScaleFactor(0.3)
             .padding(.horizontal, 4)
             .widgetAccentable()
         }
@@ -65,17 +47,14 @@ struct AccessoryRectangularView: View {
         let preferences = entry.preferences
         let display = ClockFormatter.display(for: entry.date, preferences: preferences)
         VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                Text("\(display.hour):\(display.minute)")
-                    .font(.platform(preferences.font(size: 28, weight: preferences.fontWeight)))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.5)
-                    .widgetAccentable()
-                if let meridiem = display.meridiem {
-                    Text(meridiem)
-                        .font(.platform(preferences.font(size: 12, weight: .semibold)))
-                }
-            }
+            TickingClockText(
+                preferences: preferences,
+                referenceDate: entry.date,
+                fontSize: 26,
+                tint: .primary
+            )
+            .minimumScaleFactor(0.35)
+            .widgetAccentable()
             if let dateText = display.dateText {
                 Text(dateText)
                     .font(.platform(preferences.font(size: 12, weight: .medium)))
@@ -83,7 +62,6 @@ struct AccessoryRectangularView: View {
                     .lineLimit(1)
             }
         }
-        .foregroundStyle(preferences.textColor.color)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
@@ -93,11 +71,18 @@ struct AccessoryInlineView: View {
 
     var body: some View {
         let preferences = entry.preferences
-        let display = ClockFormatter.display(for: entry.date, preferences: preferences)
-        if let dateText = display.dateText {
-            Text("\(display.hour):\(display.minute) · \(dateText)")
+        if preferences.showSeconds {
+            Text(
+                timerInterval: TickingClockText.timerInterval(
+                    for: preferences,
+                    referenceDate: entry.date
+                ),
+                countsDown: false,
+                showsHours: true
+            )
         } else {
-            Text("\(display.hour):\(display.minute)")
+            Text(entry.date, style: .time)
+                .environment(\.locale, Locale(identifier: preferences.use24Hour ? "en_GB" : "en_US"))
         }
     }
 }
@@ -107,6 +92,7 @@ struct AccessoryInlineView: View {
 struct ClockWidgetBackground: View {
     let entry: ClockEntry
     @Environment(\.widgetFamily) private var family
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         switch family {
@@ -115,7 +101,7 @@ struct ClockWidgetBackground: View {
         case .accessoryCircular, .accessoryRectangular:
             AccessoryWidgetBackground()
         default:
-            PreviewBackdropView(PreviewBackdrop(textIsDark: entry.preferences.textColor.isDark))
+            PreviewBackdropView(PreviewBackdrop(colorScheme: colorScheme))
         }
     }
 }

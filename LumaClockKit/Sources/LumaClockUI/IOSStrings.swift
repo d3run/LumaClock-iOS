@@ -32,8 +32,8 @@ extension L10n {
     public var iosLiveActivityIdle: String { pick("Off", "未开启") }
     public var iosWidgetSection: String { pick("Widgets", "小组件") }
     public var iosWidgetHint: String {
-        pick("Long-press the Home Screen or Lock Screen, choose Edit Widgets, then add LumaClock. Pick any style from the widget’s Edit menu.",
-             "长按主屏幕或锁定屏幕，选择「编辑小组件」并添加 LumaClock；在小组件的编辑菜单里可切换任意样式。")
+        pick("Long-press the Home Screen or Lock Screen, choose Edit Widgets, then add LumaClock. Pick any style from the widget’s Edit menu; the backdrop follows the system light or dark setting.",
+             "长按主屏幕或锁定屏幕，选择「编辑小组件」并添加 LumaClock；在小组件的编辑菜单里可切换任意样式，衬底会跟随系统的浅色 / 深色设置。")
     }
     public var iosStyleEditorHint: String {
         pick("Saves the current colors, typeface, size and background.",
@@ -92,8 +92,8 @@ extension L10n {
     // MARK: - Time
 
     public var iosTimeHint: String {
-        pick("Home Screen widgets refresh at the minute boundary; the in-app clock and Live Activity tick every second.",
-             "主屏幕小组件在每分钟边界刷新；应用内时钟与实时活动逐秒跳动。")
+        pick("Widgets and the Live Activity tick every second, even while the phone is locked. Their backdrop follows the system light or dark setting.",
+             "小组件与实时活动都会逐秒跳动，锁屏时也照常走时；它们的衬底会跟随系统的浅色 / 深色设置。")
     }
     public var iosFormat24Description: String {
         pick("For example 19:22:27 — compact and direct, ideal for most phones and watch faces.",

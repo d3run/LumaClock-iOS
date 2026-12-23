@@ -11,8 +11,9 @@ struct ClockEntry: TimelineEntry {
 }
 
 /// Minute-aligned timeline. Home Screen widgets refresh on minute boundaries (one
-/// entry per minute for the next hour, then `.atEnd` asks for a fresh timeline), so
-/// the face never shows a stale minute and never wastes refreshes on hidden seconds.
+/// entry per minute for the next hour, then `.atEnd` asks for a fresh timeline).
+/// Seconds are driven by the system's timer text inside the view, so they keep
+/// advancing without a timeline refresh.
 struct ClockTimelineProvider: AppIntentTimelineProvider {
     typealias Entry = ClockEntry
     typealias Intent = ClockWidgetConfigurationIntent
@@ -53,13 +54,10 @@ struct ClockTimelineProvider: AppIntentTimelineProvider {
                 saved.apply(to: &preferences)
             }
         }
-        let isAccessory = family == .accessoryCircular || family == .accessoryRectangular || family == .accessoryInline
-        if !isAccessory {
-            // Widgets cannot tick seconds; hide them so the face never shows a frozen
-            // second count.
-            preferences.showSeconds = false
-            preferences.blinkColon = false
-        }
+        // Widgets draw the time with a system-updated timer text, so the face keeps
+        // ticking seconds while the app is suspended. Timeline entries are still
+        // minute-aligned: they refresh the date line, the static no-seconds time and
+        // the chosen backdrop's appearance.
         preferences.clockOpacity = 1
         return preferences
     }

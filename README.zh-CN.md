@@ -17,9 +17,10 @@ LumaClock for iOS 是一个独立的 SwiftUI 项目，复用了桌面版 [LumaCl
 - **外观**：22 个文字色块、18 个背景色块、最近使用的自定义颜色、RGB / 十六进制编辑器、透明 / 毛玻璃 / 纯色背景、着色强度、圆角、投影、辉光与整体不透明度。
 - **字体**：8 种精选字体家族、按家族真实可用的字重、字号与字距滑块，以及可搜索的**系统字体**选择器与最近使用记录。
 - **时间**：24 / 12 小时制、秒、冒号闪烁、日期与星期。
-- **主屏幕小组件**：小、中、大三种尺寸，内置样式选择（当前样式、任意预设或已保存样式）；时间线按分钟边界刷新。
-- **锁定屏幕小组件**：圆形、矩形与行内三种样式。
-- **实时活动**：锁定屏幕上的跳动时钟，以及灵动岛（紧凑前 / 后、展开与极简）布局，实时跟随应用当前外观。
+- **主屏幕小组件**：小、中、大三种尺寸，内置样式选择（当前样式、任意预设或已保存样式）；秒数在两次时间线刷新之间也持续逐秒跳动。
+- **锁定屏幕小组件**：圆形、矩形与行内三种样式，同样逐秒跳动。
+- **实时活动**：锁定屏幕上的跳动时钟，以及灵动岛（紧凑前 / 后、展开与极简）布局，实时跟随应用当前外观，锁屏时依然逐秒跳动。
+- **跟随系统外观**：小组件与实时活动的衬底会跟随系统的浅色 / 深色设置。
 - **双语界面**：English（默认）与简体中文，运行时切换无需重启。
 - **深链接与自动化参数**：方便快捷指令、小组件与截图脚本调用。
 
@@ -90,10 +91,10 @@ LumaClockWidget/            WidgetKit 扩展（小组件 + 实时活动）
   ClockStyleEntity.swift    样式选择用的 App Entity 与 Intent
   ClockLiveActivity.swift   锁定屏幕与灵动岛布局
 LumaClockKit/               本地 Swift Package，承载可移植代码
-  Sources/LumaClockCore/    模型、store、预设、本地化、CoreText 钟面场景、图标渲染器
-  Sources/LumaClockUI/      配色、SwiftUI 钟面、实时钟面、品牌标记、衬底、iOS 文案
+  Sources/LumaClockCore/    模型、store、预设、本地化、CoreText 钟面场景、跳动读数度量、图标渲染器
+  Sources/LumaClockUI/      配色、SwiftUI 钟面、实时钟面、跳动钟面、品牌标记、衬底、iOS 文案
   Sources/IconGen/          生成应用图标的命令行工具
-  Tests/LumaClockCoreTests/ 66 个可移植单元测试
+  Tests/LumaClockCoreTests/ 75 个可移植单元测试
 LumaClockTests/             同一套测试，接入 Xcode 测试 target
 Config/                     Info.plist 与 App Group entitlements
 scripts/generate_xcodeproj.py
@@ -109,17 +110,19 @@ docs/screenshots/
 - `ClockStore`（位于 `LumaClockCore`）是唯一的数据源，把 `ClockPreferences` 以 JSON 存入 App Group 的 `UserDefaults`（`ClockStore.sharedDefaults()`）；小组件扩展通过 `ClockStore.loadSharedPreferences()` 读取。
 - 每次持久化变更都会触发 `ClockStore.onChange`；`SyncCoordinator` 做 250 ms 防抖后刷新小组件时间线（`WidgetCenter.shared.reloadAllTimelines()`）并更新正在运行的实时活动。
 - `ClockFaceScene` 用 CoreText 度量一次性完成钟面排版，`ClockFaceView` 把它画进 SwiftUI `Canvas`（`withCGContext`），因此同一套渲染器同时服务于应用、小组件时间线与实时活动。
-- 小组件时间线为接下来一小时每分钟准备一个条目并以 `.atEnd` 结束；主屏幕小组件隐藏秒数，因为它无法逐秒刷新。
-- 实时活动把 `ClockPreferences` 快照放进 `ClockActivityAttributes.ContentState`，锁定屏幕与灵动岛视图用 `TimelineView(.periodic(by: 1))` 逐秒跳动。
+- 小组件时间线为接下来一小时每分钟准备一个条目并以 `.atEnd` 结束，用来刷新日期行、不显示秒时的静态时间以及衬底的浅色 / 深色外观。
+- 小组件与实时活动的秒数由 `TickingClockText` / `TickingClockFace` 绘制，基于 `Text(timerInterval:countsDown:showsHours:)`：系统会每秒就地更新这段文字，因此应用挂起、手机锁屏时仍会继续走时——`TimelineView` 或 `Timer` 在那里会停住。`ClockTickingMetrics` 沿用 CoreText 钟面的比例，让读数保持相同的胶囊、描边、投影、辉光与日期行。
+- 实时活动把 `ClockPreferences` 快照放进 `ClockActivityAttributes.ContentState`，锁定屏幕与灵动岛视图用 `TickingClockFace` / `TickingClockText` 渲染。
+- 小组件与实时活动的衬底通过 `@Environment(\.colorScheme)` 选择 `PreviewBackdrop(colorScheme:)`，因此默认取系统的浅色 / 深色设置，而不是根据文字颜色推断。
 - 小组件的样式选择器是 `AppEntity`（`ClockStyleEntity`），由 `ClockStyleQuery` 从共享偏好中列出当前样式、全部预设与已保存样式。
 
 ## 小组件
 
-安装应用后，长按主屏幕 → **编辑小组件** → **LumaClock**（小 / 中 / 大），或在锁定屏幕自定义中添加圆形 / 矩形 / 行内小组件。长按已放置的小组件 → **编辑小组件** 可选择样式：*当前样式* 跟随应用，也可以固定任意预设或已保存样式。
+安装应用后，长按主屏幕 → **编辑小组件** → **LumaClock**（小 / 中 / 大），或在锁定屏幕自定义中添加圆形 / 矩形 / 行内小组件。长按已放置的小组件 → **编辑小组件** 可选择样式：*当前样式* 跟随应用，也可以固定任意预设或已保存样式。小组件衬底跟随系统的浅色 / 深色设置。
 
 ## 实时活动
 
-在 **时钟** 标签页 → **实时活动** → **开始实时活动** 启动。它会出现在锁定屏幕与灵动岛上，并在运行期间实时跟随应用内的外观修改；在应用内结束会立即关闭。
+在 **时钟** 标签页 → **实时活动** → **开始实时活动** 启动。它会出现在锁定屏幕与灵动岛上，锁屏时依然逐秒跳动，衬底跟随系统的浅色 / 深色设置，并在运行期间实时跟随应用内的外观修改；在应用内结束会立即关闭。
 
 ## 深链接与自动化
 

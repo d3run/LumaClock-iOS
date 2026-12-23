@@ -17,9 +17,10 @@ LumaClock for iOS is a standalone SwiftUI project that reuses the portable model
 - **Appearance**: 22 text swatches, 18 background swatches, recent custom colors, RGB/hex editor, transparent / glass / solid background, tint strength, corner radius, drop shadow, glow and overall opacity.
 - **Typography**: 8 curated families, real available weights per family, size and tracking sliders, plus a searchable **System Fonts** picker with a recent-fonts history.
 - **Time**: 24-hour / 12-hour, seconds, blinking colon, date and weekday.
-- **Home Screen widgets** in small, medium and large, with an App Intent style picker (current look, any preset, any saved style). Timelines refresh on minute boundaries.
-- **Lock Screen widgets**: circular, rectangular and inline.
-- **Live Activity**: ticking clock on the Lock Screen and in the Dynamic Island (compact leading/trailing, expanded and minimal), styled live from the app's current look.
+- **Home Screen widgets** in small, medium and large, with an App Intent style picker (current look, any preset, any saved style). Seconds keep ticking every second, even between timeline refreshes.
+- **Lock Screen widgets**: circular, rectangular and inline, all ticking every second.
+- **Live Activity**: ticking clock on the Lock Screen and in the Dynamic Island (compact leading/trailing, expanded and minimal), styled live from the app's current look, and still ticking while the phone is locked.
+- **System appearance**: widget and Live Activity backdrops follow the system light / dark setting.
 - **Bilingual UI** — English (default) and Simplified Chinese, switchable at runtime without relaunching.
 - **Deep links and automation hooks** for shortcuts, widgets and screenshot scripts.
 
@@ -90,10 +91,10 @@ LumaClockWidget/            WidgetKit extension (widgets + Live Activity)
   ClockStyleEntity.swift    App Entity + intent for the style picker
   ClockLiveActivity.swift   Lock Screen and Dynamic Island layouts
 LumaClockKit/               Local Swift package with the portable code
-  Sources/LumaClockCore/    Models, store, presets, L10n, CoreText face scene, icon renderer
-  Sources/LumaClockUI/      Palette, SwiftUI clock face, live face, brand mark, backdrop, iOS copy
+  Sources/LumaClockCore/    Models, store, presets, L10n, CoreText face scene, ticking metrics, icon renderer
+  Sources/LumaClockUI/      Palette, SwiftUI clock face, live face, ticking face, brand mark, backdrop, iOS copy
   Sources/IconGen/          CLI that renders the app icon
-  Tests/LumaClockCoreTests/ 66 portable unit tests
+  Tests/LumaClockCoreTests/ 75 portable unit tests
 LumaClockTests/             Same tests, wired into the Xcode test target
 Config/                     Info.plist files and App Group entitlements
 scripts/generate_xcodeproj.py
@@ -109,17 +110,19 @@ docs/screenshots/
 - `ClockStore` (in `LumaClockCore`) is the single source of truth. It persists `ClockPreferences` as JSON in the App Group `UserDefaults` (`ClockStore.sharedDefaults()`), which the widget extension reads via `ClockStore.loadSharedPreferences()`.
 - Every persisted change fires `ClockStore.onChange`; `SyncCoordinator` debounces it (250 ms) and then reloads widget timelines (`WidgetCenter.shared.reloadAllTimelines()`) and updates the running Live Activity.
 - `ClockFaceScene` lays out the face once with CoreText metrics; `ClockFaceView` draws it into a SwiftUI `Canvas` (`withCGContext`), so the same renderer works in the app, widget timelines and the Live Activity.
-- Widget timelines contain one entry per minute for the next hour and end with `.atEnd`; Home Screen widgets hide seconds because they cannot tick every second.
-- The Live Activity carries a `ClockPreferences` snapshot in `ClockActivityAttributes.ContentState`; the Lock Screen and Dynamic Island views tick with `TimelineView(.periodic(by: 1))`.
+- Widget timelines contain one entry per minute for the next hour and end with `.atEnd`; they refresh the date row, the static no-seconds time and the backdrop's light / dark appearance.
+- Seconds in widgets and the Live Activity are drawn by `TickingClockText` / `TickingClockFace`, built on `Text(timerInterval:countsDown:showsHours:)`. The system updates that text in place every second, so it keeps running while the app is suspended and the phone is locked — a `TimelineView` or `Timer` would freeze there. `ClockTickingMetrics` mirrors the CoreText face proportions so the readout keeps the same pill, rim, shadow, glow and date row.
+- The Live Activity carries a `ClockPreferences` snapshot in `ClockActivityAttributes.ContentState`; the Lock Screen and Dynamic Island views render it with `TickingClockFace` / `TickingClockText`.
+- Widget and Live Activity backdrops use `@Environment(\.colorScheme)` to pick `PreviewBackdrop(colorScheme:)`, so they default to the system's light or dark appearance instead of the text color.
 - The widget's style picker is an `AppEntity` (`ClockStyleEntity`) backed by `ClockStyleQuery`, which lists the current look, all presets and all saved styles from shared preferences.
 
 ## Widgets
 
-After installing the app, long-press the Home Screen → **Edit Widgets** → **LumaClock** (small, medium, large), or customize the Lock Screen and add the circular / rectangular / inline accessory. Long-press a placed widget → **Edit Widget** to pick a style: *Current Look* follows the app, or pin any preset or saved style.
+After installing the app, long-press the Home Screen → **Edit Widgets** → **LumaClock** (small, medium, large), or customize the Lock Screen and add the circular / rectangular / inline accessory. Long-press a placed widget → **Edit Widget** to pick a style: *Current Look* follows the app, or pin any preset or saved style. Widget backdrops follow the system light / dark setting.
 
 ## Live Activity
 
-Start it from the **Clock** tab → **Live Activity → Start Live Activity**. It appears on the Lock Screen and in the Dynamic Island, and follows appearance changes made in the app while it runs. Ending it from the app dismisses it immediately.
+Start it from the **Clock** tab → **Live Activity → Start Live Activity**. It appears on the Lock Screen and in the Dynamic Island, keeps ticking every second while the phone is locked, follows the system light / dark setting, and follows appearance changes made in the app while it runs. Ending it from the app dismisses it immediately.
 
 ## Deep links & automation
 
