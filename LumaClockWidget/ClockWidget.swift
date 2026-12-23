@@ -25,18 +25,15 @@ struct AccessoryCircularView: View {
     let entry: ClockEntry
 
     var body: some View {
-        ZStack {
-            AccessoryWidgetBackground()
-            TickingClockText(
-                preferences: entry.preferences,
-                referenceDate: entry.date,
-                fontSize: 15,
-                tint: .primary
-            )
-            .minimumScaleFactor(0.3)
-            .padding(.horizontal, 4)
-            .widgetAccentable()
-        }
+        TickingClockText(
+            preferences: entry.preferences,
+            referenceDate: entry.date,
+            fontSize: 15,
+            tint: .primary
+        )
+        .minimumScaleFactor(0.3)
+        .padding(.horizontal, 4)
+        .widgetAccentable()
     }
 }
 
@@ -72,7 +69,7 @@ struct AccessoryInlineView: View {
     var body: some View {
         let preferences = entry.preferences
         if preferences.showSeconds {
-            Text(
+            let timer = Text(
                 timerInterval: TickingClockText.timerInterval(
                     for: preferences,
                     referenceDate: entry.date
@@ -80,6 +77,13 @@ struct AccessoryInlineView: View {
                 countsDown: false,
                 showsHours: true
             )
+            if preferences.use24Hour {
+                timer
+            } else {
+                // Timer text has no AM / PM marker; append it for 12-hour mode.
+                let hour = Calendar.current.component(.hour, from: entry.date)
+                timer + Text(hour < 12 ? " AM" : " PM")
+            }
         } else {
             Text(entry.date, style: .time)
                 .environment(\.locale, Locale(identifier: preferences.use24Hour ? "en_GB" : "en_US"))
@@ -128,7 +132,8 @@ struct ClockWidget: Widget {
     let kind = "LumaClockWidget"
 
     var body: some WidgetConfiguration {
-        AppIntentConfiguration(
+        let l10n = L10n(ClockStore.loadSharedPreferences().language)
+        return AppIntentConfiguration(
             kind: kind,
             intent: ClockWidgetConfigurationIntent.self,
             provider: ClockTimelineProvider()
@@ -139,7 +144,7 @@ struct ClockWidget: Widget {
                 }
         }
         .configurationDisplayName("LumaClock")
-        .description("LumaClock on your Home Screen and Lock Screen.")
+        .description(l10n.iosWidgetDescription)
         .supportedFamilies([
             .systemSmall,
             .systemMedium,

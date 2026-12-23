@@ -23,6 +23,7 @@
 		2CEC6C5DC286B07847DE0358 /* TypographyTabView.swift in app:LumaClock/TypographyTabView.swift */ = {isa = PBXBuildFile; fileRef = 8EA5363E71ADC3BB1F0277EB /* TypographyTabView.swift */; };
 		4D08547BFCDCD66F644A97C4 /* AppInfo.swift in app:LumaClockKit/Sources/LumaClockCore/AppInfo.swift */ = {isa = PBXBuildFile; fileRef = F194F07E84CFFDF09513723A /* AppInfo.swift */; };
 		83BA511EBCA78D588B7BE58D /* BrandIconRenderer.swift in app:LumaClockKit/Sources/LumaClockCore/BrandIconRenderer.swift */ = {isa = PBXBuildFile; fileRef = 8E85E1F28A81C899F4B48A24 /* BrandIconRenderer.swift */; };
+		D61A582FD0F1C8E18A7A8B96 /* ClockActivitySnapshot.swift in app:LumaClockKit/Sources/LumaClockCore/ClockActivitySnapshot.swift */ = {isa = PBXBuildFile; fileRef = 703E76F8DE87723CE353E922 /* ClockActivitySnapshot.swift */; };
 		F726DE5F2F5E2E41A54F1E52 /* ClockBrandMark.swift in app:LumaClockKit/Sources/LumaClockCore/ClockBrandMark.swift */ = {isa = PBXBuildFile; fileRef = 7AA9A16B74ABFEF429559038 /* ClockBrandMark.swift */; };
 		1F741F32E4638C498ED2DE9B /* ClockFaceScene.swift in app:LumaClockKit/Sources/LumaClockCore/ClockFaceScene.swift */ = {isa = PBXBuildFile; fileRef = 33D20EA678BB4E538D40A338 /* ClockFaceScene.swift */; };
 		57E0E481410AE9DB7A438714 /* ClockFont.swift in app:LumaClockKit/Sources/LumaClockCore/ClockFont.swift */ = {isa = PBXBuildFile; fileRef = 3CFBFC3858074E9E691E709D /* ClockFont.swift */; };
@@ -33,6 +34,7 @@
 		FD461B3D8F35BC9ED71994D4 /* ClockStore.swift in app:LumaClockKit/Sources/LumaClockCore/ClockStore.swift */ = {isa = PBXBuildFile; fileRef = 080504001D5DC3B78DACC6F3 /* ClockStore.swift */; };
 		1343C59A92012E5C357DC1EE /* ClockTicker.swift in app:LumaClockKit/Sources/LumaClockCore/ClockTicker.swift */ = {isa = PBXBuildFile; fileRef = 8091A9B0D7FC366B51CF27DD /* ClockTicker.swift */; };
 		8D2A1EA42D7496D3163F25DD /* ClockTickingMetrics.swift in app:LumaClockKit/Sources/LumaClockCore/ClockTickingMetrics.swift */ = {isa = PBXBuildFile; fileRef = C7EF2787A52C2C6D534B16AC /* ClockTickingMetrics.swift */; };
+		E8D764655DC4BDD301FBD9F9 /* ClockTimelinePlan.swift in app:LumaClockKit/Sources/LumaClockCore/ClockTimelinePlan.swift */ = {isa = PBXBuildFile; fileRef = 917DB1D58183C8BC67589360 /* ClockTimelinePlan.swift */; };
 		AA8F458C3B8A3678F9F39E4E /* ColorPalette.swift in app:LumaClockKit/Sources/LumaClockCore/ColorPalette.swift */ = {isa = PBXBuildFile; fileRef = 1AF67E9F0EDA08645BFE2523 /* ColorPalette.swift */; };
 		3000E27493132C0336B9BA3B /* L10n.swift in app:LumaClockKit/Sources/LumaClockCore/L10n.swift */ = {isa = PBXBuildFile; fileRef = 311A3720338E68D294A1976B /* L10n.swift */; };
 		7AD10ADDB08AA06F4FBA86DE /* LiveActivity.swift in app:LumaClockKit/Sources/LumaClockCore/LiveActivity.swift */ = {isa = PBXBuildFile; fileRef = 23714BD930D677F470B92AE7 /* LiveActivity.swift */; };
@@ -56,6 +58,7 @@
 		4CB33C5B8F48D8D1AF5863DA /* LumaClockWidgetBundle.swift in widget:LumaClockWidget/LumaClockWidgetBundle.swift */ = {isa = PBXBuildFile; fileRef = 86F0AAB32E3D1104D844BCC2 /* LumaClockWidgetBundle.swift */; };
 		AC8A284B357AB55356F53988 /* AppInfo.swift in widget:LumaClockKit/Sources/LumaClockCore/AppInfo.swift */ = {isa = PBXBuildFile; fileRef = F194F07E84CFFDF09513723A /* AppInfo.swift */; };
 		2BC8E4512DFB0AA25768973A /* BrandIconRenderer.swift in widget:LumaClockKit/Sources/LumaClockCore/BrandIconRenderer.swift */ = {isa = PBXBuildFile; fileRef = 8E85E1F28A81C899F4B48A24 /* BrandIconRenderer.swift */; };
+		1A9C8E447E0AF1AA9570027A /* ClockActivitySnapshot.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockActivitySnapshot.swift */ = {isa = PBXBuildFile; fileRef = 703E76F8DE87723CE353E922 /* ClockActivitySnapshot.swift */; };
 		39C20326693095575CA55ACD /* ClockBrandMark.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockBrandMark.swift */ = {isa = PBXBuildFile; fileRef = 7AA9A16B74ABFEF429559038 /* ClockBrandMark.swift */; };
 		A53ED818047A17FCC272702C /* ClockFaceScene.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockFaceScene.swift */ = {isa = PBXBuildFile; fileRef = 33D20EA678BB4E538D40A338 /* ClockFaceScene.swift */; };
 		B202066D7762E0D2E245F1A6 /* ClockFont.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockFont.swift */ = {isa = PBXBuildFile; fileRef = 3CFBFC3858074E9E691E709D /* ClockFont.swift */; };
@@ -66,6 +69,7 @@
 		1509E812186B5BA90E73584A /* ClockStore.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockStore.swift */ = {isa = PBXBuildFile; fileRef = 080504001D5DC3B78DACC6F3 /* ClockStore.swift */; };
 		CE5E5779FFB1B1A049898917 /* ClockTicker.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockTicker.swift */ = {isa = PBXBuildFile; fileRef = 8091A9B0D7FC366B51CF27DD /* ClockTicker.swift */; };
 		9CA3A1E86CDD4B2F45E8E49F /* ClockTickingMetrics.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockTickingMetrics.swift */ = {isa = PBXBuildFile; fileRef = C7EF2787A52C2C6D534B16AC /* ClockTickingMetrics.swift */; };
+		8C0514E5F1C93EDC6E66BA53 /* ClockTimelinePlan.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockTimelinePlan.swift */ = {isa = PBXBuildFile; fileRef = 917DB1D58183C8BC67589360 /* ClockTimelinePlan.swift */; };
 		901B276B13132890F5BC7C9A /* ColorPalette.swift in widget:LumaClockKit/Sources/LumaClockCore/ColorPalette.swift */ = {isa = PBXBuildFile; fileRef = 1AF67E9F0EDA08645BFE2523 /* ColorPalette.swift */; };
 		FB0992AC9A80EA34FFFBE569 /* L10n.swift in widget:LumaClockKit/Sources/LumaClockCore/L10n.swift */ = {isa = PBXBuildFile; fileRef = 311A3720338E68D294A1976B /* L10n.swift */; };
 		23A698BD4828DE69C404F359 /* LiveActivity.swift in widget:LumaClockKit/Sources/LumaClockCore/LiveActivity.swift */ = {isa = PBXBuildFile; fileRef = 23714BD930D677F470B92AE7 /* LiveActivity.swift */; };
@@ -83,9 +87,11 @@
 		3AA2A6E0E1EDFE6DEC06940E /* PreviewBackdrop.swift in widget:LumaClockKit/Sources/LumaClockUI/PreviewBackdrop.swift */ = {isa = PBXBuildFile; fileRef = 63E12E880AE315C2C59396A0 /* PreviewBackdrop.swift */; };
 		2187D99E5B1A122E8F57BDE7 /* TickingClockFace.swift in widget:LumaClockKit/Sources/LumaClockUI/TickingClockFace.swift */ = {isa = PBXBuildFile; fileRef = 5C2FDE012C2B838512554DF3 /* TickingClockFace.swift */; };
 		A1CC51D21F93D68E9E188738 /* BrandMarkTests.swift in tests:LumaClockTests/BrandMarkTests.swift */ = {isa = PBXBuildFile; fileRef = 39108481EEEBD8C4F396CB87 /* BrandMarkTests.swift */; };
+		A10CC93E64ABEB2DDCEF19B8 /* ClockActivitySnapshotTests.swift in tests:LumaClockTests/ClockActivitySnapshotTests.swift */ = {isa = PBXBuildFile; fileRef = 59791125B5AC12605945BC88 /* ClockActivitySnapshotTests.swift */; };
 		09D37FDF36A8B294BB84DE9A /* ClockFormatterTests.swift in tests:LumaClockTests/ClockFormatterTests.swift */ = {isa = PBXBuildFile; fileRef = 3BF78C8E373DB2BEBC0D2640 /* ClockFormatterTests.swift */; };
 		3D2369346EE6F9DFF4DE9FC1 /* ClockPositionTests.swift in tests:LumaClockTests/ClockPositionTests.swift */ = {isa = PBXBuildFile; fileRef = C34966024CCAE0BE5CFC6057 /* ClockPositionTests.swift */; };
 		43DCB895D47134A2E9B6F8CA /* ClockPreferencesTests.swift in tests:LumaClockTests/ClockPreferencesTests.swift */ = {isa = PBXBuildFile; fileRef = 6397FEB2F150BF3AC273E6D4 /* ClockPreferencesTests.swift */; };
+		FC0BE4200D42005272E29C73 /* ClockTimelinePlanTests.swift in tests:LumaClockTests/ClockTimelinePlanTests.swift */ = {isa = PBXBuildFile; fileRef = 4A575038873146836E92891E /* ClockTimelinePlanTests.swift */; };
 		512FC6EBC6D2DBA4B28367DB /* ResizeGeometryTests.swift in tests:LumaClockTests/ResizeGeometryTests.swift */ = {isa = PBXBuildFile; fileRef = BB77A88F0D70F57B751B80EA /* ResizeGeometryTests.swift */; };
 		2755530787CCA245FE710A48 /* TickingClockTests.swift in tests:LumaClockTests/TickingClockTests.swift */ = {isa = PBXBuildFile; fileRef = 8CDD3F02A81F32DE739D05A2 /* TickingClockTests.swift */; };
 		86F4983CA21396E39E5E285C /* Assets.xcassets in app-resources:LumaClock/Assets.xcassets */ = {isa = PBXBuildFile; fileRef = 4F4EA522513B002D1DCE89D5 /* Assets.xcassets */; };
@@ -145,6 +151,7 @@
 		8EA5363E71ADC3BB1F0277EB /* TypographyTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = TypographyTabView.swift; sourceTree = "<group>"; };
 		F194F07E84CFFDF09513723A /* AppInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = AppInfo.swift; sourceTree = "<group>"; };
 		8E85E1F28A81C899F4B48A24 /* BrandIconRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = BrandIconRenderer.swift; sourceTree = "<group>"; };
+		703E76F8DE87723CE353E922 /* ClockActivitySnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockActivitySnapshot.swift; sourceTree = "<group>"; };
 		7AA9A16B74ABFEF429559038 /* ClockBrandMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockBrandMark.swift; sourceTree = "<group>"; };
 		33D20EA678BB4E538D40A338 /* ClockFaceScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockFaceScene.swift; sourceTree = "<group>"; };
 		3CFBFC3858074E9E691E709D /* ClockFont.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockFont.swift; sourceTree = "<group>"; };
@@ -155,6 +162,7 @@
 		080504001D5DC3B78DACC6F3 /* ClockStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockStore.swift; sourceTree = "<group>"; };
 		8091A9B0D7FC366B51CF27DD /* ClockTicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockTicker.swift; sourceTree = "<group>"; };
 		C7EF2787A52C2C6D534B16AC /* ClockTickingMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockTickingMetrics.swift; sourceTree = "<group>"; };
+		917DB1D58183C8BC67589360 /* ClockTimelinePlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockTimelinePlan.swift; sourceTree = "<group>"; };
 		1AF67E9F0EDA08645BFE2523 /* ColorPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ColorPalette.swift; sourceTree = "<group>"; };
 		311A3720338E68D294A1976B /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = L10n.swift; sourceTree = "<group>"; };
 		23714BD930D677F470B92AE7 /* LiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = LiveActivity.swift; sourceTree = "<group>"; };
@@ -172,9 +180,11 @@
 		63E12E880AE315C2C59396A0 /* PreviewBackdrop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = PreviewBackdrop.swift; sourceTree = "<group>"; };
 		5C2FDE012C2B838512554DF3 /* TickingClockFace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = TickingClockFace.swift; sourceTree = "<group>"; };
 		39108481EEEBD8C4F396CB87 /* BrandMarkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = BrandMarkTests.swift; sourceTree = "<group>"; };
+		59791125B5AC12605945BC88 /* ClockActivitySnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockActivitySnapshotTests.swift; sourceTree = "<group>"; };
 		3BF78C8E373DB2BEBC0D2640 /* ClockFormatterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockFormatterTests.swift; sourceTree = "<group>"; };
 		C34966024CCAE0BE5CFC6057 /* ClockPositionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockPositionTests.swift; sourceTree = "<group>"; };
 		6397FEB2F150BF3AC273E6D4 /* ClockPreferencesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockPreferencesTests.swift; sourceTree = "<group>"; };
+		4A575038873146836E92891E /* ClockTimelinePlanTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockTimelinePlanTests.swift; sourceTree = "<group>"; };
 		BB77A88F0D70F57B751B80EA /* ResizeGeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ResizeGeometryTests.swift; sourceTree = "<group>"; };
 		8CDD3F02A81F32DE739D05A2 /* TickingClockTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = TickingClockTests.swift; sourceTree = "<group>"; };
 		A19B2E50A0189C63F9217F1E /* ClockLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; includeInIndex = 1; path = ClockLiveActivity.swift; sourceTree = "<group>"; };
@@ -275,6 +285,7 @@
 			children = (
 				F194F07E84CFFDF09513723A /* AppInfo.swift */,
 				8E85E1F28A81C899F4B48A24 /* BrandIconRenderer.swift */,
+				703E76F8DE87723CE353E922 /* ClockActivitySnapshot.swift */,
 				7AA9A16B74ABFEF429559038 /* ClockBrandMark.swift */,
 				33D20EA678BB4E538D40A338 /* ClockFaceScene.swift */,
 				3CFBFC3858074E9E691E709D /* ClockFont.swift */,
@@ -285,6 +296,7 @@
 				080504001D5DC3B78DACC6F3 /* ClockStore.swift */,
 				8091A9B0D7FC366B51CF27DD /* ClockTicker.swift */,
 				C7EF2787A52C2C6D534B16AC /* ClockTickingMetrics.swift */,
+				917DB1D58183C8BC67589360 /* ClockTimelinePlan.swift */,
 				1AF67E9F0EDA08645BFE2523 /* ColorPalette.swift */,
 				311A3720338E68D294A1976B /* L10n.swift */,
 				23714BD930D677F470B92AE7 /* LiveActivity.swift */,
@@ -318,9 +330,11 @@
 			isa = PBXGroup;
 			children = (
 				39108481EEEBD8C4F396CB87 /* BrandMarkTests.swift */,
+				59791125B5AC12605945BC88 /* ClockActivitySnapshotTests.swift */,
 				3BF78C8E373DB2BEBC0D2640 /* ClockFormatterTests.swift */,
 				C34966024CCAE0BE5CFC6057 /* ClockPositionTests.swift */,
 				6397FEB2F150BF3AC273E6D4 /* ClockPreferencesTests.swift */,
+				4A575038873146836E92891E /* ClockTimelinePlanTests.swift */,
 				BB77A88F0D70F57B751B80EA /* ResizeGeometryTests.swift */,
 				8CDD3F02A81F32DE739D05A2 /* TickingClockTests.swift */,
 			);
@@ -495,6 +509,7 @@
 				2CEC6C5DC286B07847DE0358 /* TypographyTabView.swift in app:LumaClock/TypographyTabView.swift */,
 				4D08547BFCDCD66F644A97C4 /* AppInfo.swift in app:LumaClockKit/Sources/LumaClockCore/AppInfo.swift */,
 				83BA511EBCA78D588B7BE58D /* BrandIconRenderer.swift in app:LumaClockKit/Sources/LumaClockCore/BrandIconRenderer.swift */,
+				D61A582FD0F1C8E18A7A8B96 /* ClockActivitySnapshot.swift in app:LumaClockKit/Sources/LumaClockCore/ClockActivitySnapshot.swift */,
 				F726DE5F2F5E2E41A54F1E52 /* ClockBrandMark.swift in app:LumaClockKit/Sources/LumaClockCore/ClockBrandMark.swift */,
 				1F741F32E4638C498ED2DE9B /* ClockFaceScene.swift in app:LumaClockKit/Sources/LumaClockCore/ClockFaceScene.swift */,
 				57E0E481410AE9DB7A438714 /* ClockFont.swift in app:LumaClockKit/Sources/LumaClockCore/ClockFont.swift */,
@@ -505,6 +520,7 @@
 				FD461B3D8F35BC9ED71994D4 /* ClockStore.swift in app:LumaClockKit/Sources/LumaClockCore/ClockStore.swift */,
 				1343C59A92012E5C357DC1EE /* ClockTicker.swift in app:LumaClockKit/Sources/LumaClockCore/ClockTicker.swift */,
 				8D2A1EA42D7496D3163F25DD /* ClockTickingMetrics.swift in app:LumaClockKit/Sources/LumaClockCore/ClockTickingMetrics.swift */,
+				E8D764655DC4BDD301FBD9F9 /* ClockTimelinePlan.swift in app:LumaClockKit/Sources/LumaClockCore/ClockTimelinePlan.swift */,
 				AA8F458C3B8A3678F9F39E4E /* ColorPalette.swift in app:LumaClockKit/Sources/LumaClockCore/ColorPalette.swift */,
 				3000E27493132C0336B9BA3B /* L10n.swift in app:LumaClockKit/Sources/LumaClockCore/L10n.swift */,
 				7AD10ADDB08AA06F4FBA86DE /* LiveActivity.swift in app:LumaClockKit/Sources/LumaClockCore/LiveActivity.swift */,
@@ -535,6 +551,7 @@
 				4CB33C5B8F48D8D1AF5863DA /* LumaClockWidgetBundle.swift in widget:LumaClockWidget/LumaClockWidgetBundle.swift */,
 				AC8A284B357AB55356F53988 /* AppInfo.swift in widget:LumaClockKit/Sources/LumaClockCore/AppInfo.swift */,
 				2BC8E4512DFB0AA25768973A /* BrandIconRenderer.swift in widget:LumaClockKit/Sources/LumaClockCore/BrandIconRenderer.swift */,
+				1A9C8E447E0AF1AA9570027A /* ClockActivitySnapshot.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockActivitySnapshot.swift */,
 				39C20326693095575CA55ACD /* ClockBrandMark.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockBrandMark.swift */,
 				A53ED818047A17FCC272702C /* ClockFaceScene.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockFaceScene.swift */,
 				B202066D7762E0D2E245F1A6 /* ClockFont.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockFont.swift */,
@@ -545,6 +562,7 @@
 				1509E812186B5BA90E73584A /* ClockStore.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockStore.swift */,
 				CE5E5779FFB1B1A049898917 /* ClockTicker.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockTicker.swift */,
 				9CA3A1E86CDD4B2F45E8E49F /* ClockTickingMetrics.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockTickingMetrics.swift */,
+				8C0514E5F1C93EDC6E66BA53 /* ClockTimelinePlan.swift in widget:LumaClockKit/Sources/LumaClockCore/ClockTimelinePlan.swift */,
 				901B276B13132890F5BC7C9A /* ColorPalette.swift in widget:LumaClockKit/Sources/LumaClockCore/ColorPalette.swift */,
 				FB0992AC9A80EA34FFFBE569 /* L10n.swift in widget:LumaClockKit/Sources/LumaClockCore/L10n.swift */,
 				23A698BD4828DE69C404F359 /* LiveActivity.swift in widget:LumaClockKit/Sources/LumaClockCore/LiveActivity.swift */,
@@ -569,9 +587,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1CC51D21F93D68E9E188738 /* BrandMarkTests.swift in tests:LumaClockTests/BrandMarkTests.swift */,
+				A10CC93E64ABEB2DDCEF19B8 /* ClockActivitySnapshotTests.swift in tests:LumaClockTests/ClockActivitySnapshotTests.swift */,
 				09D37FDF36A8B294BB84DE9A /* ClockFormatterTests.swift in tests:LumaClockTests/ClockFormatterTests.swift */,
 				3D2369346EE6F9DFF4DE9FC1 /* ClockPositionTests.swift in tests:LumaClockTests/ClockPositionTests.swift */,
 				43DCB895D47134A2E9B6F8CA /* ClockPreferencesTests.swift in tests:LumaClockTests/ClockPreferencesTests.swift */,
+				FC0BE4200D42005272E29C73 /* ClockTimelinePlanTests.swift in tests:LumaClockTests/ClockTimelinePlanTests.swift */,
 				512FC6EBC6D2DBA4B28367DB /* ResizeGeometryTests.swift in tests:LumaClockTests/ResizeGeometryTests.swift */,
 				2755530787CCA245FE710A48 /* TickingClockTests.swift in tests:LumaClockTests/TickingClockTests.swift */,
 			);

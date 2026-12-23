@@ -18,6 +18,7 @@ enum AppTab: Hashable {
 struct RootView: View {
     @EnvironmentObject private var store: ClockStore
     @EnvironmentObject private var liveActivity: LiveActivityController
+    @Environment(\.scenePhase) private var scenePhase
     @State private var selection: AppTab = .clock
 
     var body: some View {
@@ -47,6 +48,21 @@ struct RootView: View {
         }
         .onOpenURL { url in
             handle(url)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            SyncCoordinator.shared.scenePhaseChanged(isActive: phase == .active)
+            if phase == .active {
+                // Live Activities may have been toggled in Settings while we were away,
+                // and a running activity's timer text needs a fresh range after a day
+                // boundary passed while the app was suspended.
+                liveActivity.refreshAuthorization()
+                liveActivity.refreshDisplay(with: store.preferences)
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+            // Midnight, a time-zone change or a manual clock change: recompute the
+            // timer ranges of a running Live Activity.
+            liveActivity.refreshDisplay(with: store.preferences)
         }
     }
 

@@ -8,16 +8,12 @@ import ActivityKit
 /// the app last showed, even before the next preferences read.
 public struct ClockActivityAttributes: ActivityAttributes {
     public struct ContentState: Codable, Hashable {
+        /// Slimmed to the rendering fields (see `ClockPreferences.activitySnapshot()`),
+        /// so saved styles and recent-item histories neither bloat nor churn updates.
         public var preferences: ClockPreferences
 
         public init(preferences: ClockPreferences) {
-            self.preferences = preferences
-        }
-
-        public func hash(into hasher: inout Hasher) {
-            if let data = try? JSONEncoder().encode(preferences) {
-                hasher.combine(data)
-            }
+            self.preferences = preferences.activitySnapshot()
         }
     }
 

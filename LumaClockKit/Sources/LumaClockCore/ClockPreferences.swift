@@ -25,7 +25,7 @@ public enum ClockLimits {
     public static let savedStyles: Int = 12
 }
 
-public struct ClockPreferences: Codable, Equatable, Sendable {
+public struct ClockPreferences: Codable, Equatable, Hashable, Sendable {
     // Appearance
     public var presetID: String?
     /// Identifier of the active user-saved style, or nil when a curated preset or a

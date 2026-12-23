@@ -94,7 +94,7 @@ LumaClockKit/               本地 Swift Package，承载可移植代码
   Sources/LumaClockCore/    模型、store、预设、本地化、CoreText 钟面场景、跳动读数度量、图标渲染器
   Sources/LumaClockUI/      配色、SwiftUI 钟面、实时钟面、跳动钟面、品牌标记、衬底、iOS 文案
   Sources/IconGen/          生成应用图标的命令行工具
-  Tests/LumaClockCoreTests/ 75 个可移植单元测试
+  Tests/LumaClockCoreTests/ 86 个可移植单元测试
 LumaClockTests/             同一套测试，接入 Xcode 测试 target
 Config/                     Info.plist 与 App Group entitlements
 scripts/generate_xcodeproj.py
@@ -108,13 +108,22 @@ docs/screenshots/
 ### 数据如何流动
 
 - `ClockStore`（位于 `LumaClockCore`）是唯一的数据源，把 `ClockPreferences` 以 JSON 存入 App Group 的 `UserDefaults`（`ClockStore.sharedDefaults()`）；小组件扩展通过 `ClockStore.loadSharedPreferences()` 读取。
-- 每次持久化变更都会触发 `ClockStore.onChange`；`SyncCoordinator` 做 250 ms 防抖后刷新小组件时间线（`WidgetCenter.shared.reloadAllTimelines()`）并更新正在运行的实时活动。
+- 每次持久化变更都会触发 `ClockStore.onChange`；`SyncCoordinator` 做 250 ms 防抖后更新正在运行的实时活动；小组件时间线（`WidgetCenter.shared.reloadAllTimelines()`）则在应用离开前台时统一刷新，前台编辑不会消耗小组件刷新配额。
 - `ClockFaceScene` 用 CoreText 度量一次性完成钟面排版，`ClockFaceView` 把它画进 SwiftUI `Canvas`（`withCGContext`），因此同一套渲染器同时服务于应用、小组件时间线与实时活动。
-- 小组件时间线为接下来一小时每分钟准备一个条目并以 `.atEnd` 结束，用来刷新日期行、不显示秒时的静态时间以及衬底的浅色 / 深色外观。
+- `ClockTimelinePlan` 决定小组件时间线条目：显示秒时只保留需要重新求值钟面的时刻（当前、午夜，12 小时制再加 1:00 / 13:00），不显示秒时为接下来一小时每分钟一个条目，并以 `.atEnd` 结束。
 - 小组件与实时活动的秒数由 `TickingClockText` / `TickingClockFace` 绘制，基于 `Text(timerInterval:countsDown:showsHours:)`：系统会每秒就地更新这段文字，因此应用挂起、手机锁屏时仍会继续走时——`TimelineView` 或 `Timer` 在那里会停住。`ClockTickingMetrics` 沿用 CoreText 钟面的比例，让读数保持相同的胶囊、描边、投影、辉光与日期行。
 - 实时活动把 `ClockPreferences` 快照放进 `ClockActivityAttributes.ContentState`，锁定屏幕与灵动岛视图用 `TickingClockFace` / `TickingClockText` 渲染。
 - 小组件与实时活动的衬底通过 `@Environment(\.colorScheme)` 选择 `PreviewBackdrop(colorScheme:)`，因此默认取系统的浅色 / 深色设置，而不是根据文字颜色推断。
 - 小组件的样式选择器是 `AppEntity`（`ClockStyleEntity`），由 `ClockStyleQuery` 从共享偏好中列出当前样式、全部预设与已保存样式。
+
+### 性能与电量
+
+- **后台不跑定时器。** 小组件与实时活动不使用 `Timer` 或 `TimelineView`，秒数来自系统就地刷新的 `Text(timerInterval:)`。应用内的 `ClockTicker` 只在前台运行，挂起后即停止。
+- **极简的小组件时间线。** 显示秒时，`ClockTimelinePlan` 只生成需要重新求值钟面的条目（当前、午夜，12 小时制再加 1:00 与 13:00）——通常每天 2–4 次渲染，而不是 1,440 次；不显示秒时仍保留静态时间所需的按分钟条目。
+- **小组件刷新推迟到退到后台时。** `SyncCoordinator` 在前台时不调用 `reloadAllTimelines()`，而是在应用离开前台时统一刷新一次，拖动滑块不会消耗小组件的刷新配额。
+- **实时活动更新合并并精简。** 同一时刻最多只有一个 `activity.update` 在途，期间的新外观只保留最新一份，状态相同则直接跳过；`ClockPreferences.activitySnapshot()` 会从 `ContentState` 中去掉已保存样式、最近颜色 / 字体与选中 id。
+- **跨日刷新。** 应用回到前台或系统发出显著时间变化通知时，会重新计算正在运行的实时活动的计时区间。由于 iOS 不允许应用在后台无推送地更新实时活动，跨过午夜（24 小时制）或 1:00 / 13:00（12 小时制）且未被触碰的实时活动会停在区间终值，直到再次打开应用；小组件则通过时间线条目自行处理这些边界。
+- **不显示秒的实时活动。** 关闭秒数后实时活动显示静态时间，应用挂起期间分钟不会自动跳动。
 
 ## 小组件
 

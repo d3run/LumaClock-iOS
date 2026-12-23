@@ -3,7 +3,7 @@ import Foundation
 
 /// Where the clock sat when a style was saved, in screen coordinates (AppKit
 /// bottom-left origin). Optional on `SavedStyle` so older payloads still decode.
-public struct SavedStylePosition: Codable, Equatable, Sendable {
+public struct SavedStylePosition: Codable, Equatable, Hashable, Sendable {
     public var x: Double
     public var y: Double
 
@@ -17,7 +17,7 @@ public struct SavedStylePosition: Codable, Equatable, Sendable {
 /// light/shadow settings and — optionally — the clock's on-screen position. Saved
 /// styles sit alongside the curated presets so a custom look can be recalled with
 /// one click after trying something else.
-public struct SavedStyle: Codable, Equatable, Identifiable, Sendable {
+public struct SavedStyle: Codable, Equatable, Hashable, Identifiable, Sendable {
     public var id: String
     public var name: String
     public var textColor: RGBAColor

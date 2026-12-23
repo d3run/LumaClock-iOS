@@ -94,7 +94,7 @@ LumaClockKit/               Local Swift package with the portable code
   Sources/LumaClockCore/    Models, store, presets, L10n, CoreText face scene, ticking metrics, icon renderer
   Sources/LumaClockUI/      Palette, SwiftUI clock face, live face, ticking face, brand mark, backdrop, iOS copy
   Sources/IconGen/          CLI that renders the app icon
-  Tests/LumaClockCoreTests/ 75 portable unit tests
+  Tests/LumaClockCoreTests/ 86 portable unit tests
 LumaClockTests/             Same tests, wired into the Xcode test target
 Config/                     Info.plist files and App Group entitlements
 scripts/generate_xcodeproj.py
@@ -108,13 +108,22 @@ docs/screenshots/
 ### How data flows
 
 - `ClockStore` (in `LumaClockCore`) is the single source of truth. It persists `ClockPreferences` as JSON in the App Group `UserDefaults` (`ClockStore.sharedDefaults()`), which the widget extension reads via `ClockStore.loadSharedPreferences()`.
-- Every persisted change fires `ClockStore.onChange`; `SyncCoordinator` debounces it (250 ms) and then reloads widget timelines (`WidgetCenter.shared.reloadAllTimelines()`) and updates the running Live Activity.
+- Every persisted change fires `ClockStore.onChange`; `SyncCoordinator` debounces it (250 ms) and updates the running Live Activity. Widget timelines (`WidgetCenter.shared.reloadAllTimelines()`) are refreshed when the app leaves the foreground, so foreground edits do not spend the widget's refresh budget.
 - `ClockFaceScene` lays out the face once with CoreText metrics; `ClockFaceView` draws it into a SwiftUI `Canvas` (`withCGContext`), so the same renderer works in the app, widget timelines and the Live Activity.
-- Widget timelines contain one entry per minute for the next hour and end with `.atEnd`; they refresh the date row, the static no-seconds time and the backdrop's light / dark appearance.
+- `ClockTimelinePlan` decides the widget timeline entries: with seconds visible only the moments that need a fresh face (now, midnight, and 1:00 / 13:00 in 12-hour mode), without seconds one entry per minute for the next hour; the timeline ends with `.atEnd`.
 - Seconds in widgets and the Live Activity are drawn by `TickingClockText` / `TickingClockFace`, built on `Text(timerInterval:countsDown:showsHours:)`. The system updates that text in place every second, so it keeps running while the app is suspended and the phone is locked — a `TimelineView` or `Timer` would freeze there. `ClockTickingMetrics` mirrors the CoreText face proportions so the readout keeps the same pill, rim, shadow, glow and date row.
 - The Live Activity carries a `ClockPreferences` snapshot in `ClockActivityAttributes.ContentState`; the Lock Screen and Dynamic Island views render it with `TickingClockFace` / `TickingClockText`.
 - Widget and Live Activity backdrops use `@Environment(\.colorScheme)` to pick `PreviewBackdrop(colorScheme:)`, so they default to the system's light or dark appearance instead of the text color.
 - The widget's style picker is an `AppEntity` (`ClockStyleEntity`) backed by `ClockStyleQuery`, which lists the current look, all presets and all saved styles from shared preferences.
+
+### Performance & battery
+
+- **No background timers.** Widgets and the Live Activity never run a `Timer` or `TimelineView`; seconds come from `Text(timerInterval:)`, which the system refreshes in place. The app's `ClockTicker` only runs while the app is in the foreground and stops when it is suspended.
+- **Tiny widget timelines.** With seconds visible, `ClockTimelinePlan` emits only the entries where the face must be re-evaluated (now, midnight, plus 1:00 and 13:00 in 12-hour mode) — typically 2–4 renders per day instead of 1,440. Without seconds it keeps the minute-aligned schedule the static time text needs.
+- **Widget reloads are deferred to the background.** `SyncCoordinator` does not call `reloadAllTimelines()` while the app is in the foreground; changes are flushed once when the app leaves the foreground, so editing sliders never drains the widget's refresh budget.
+- **Live Activity updates are coalesced and slimmed.** At most one `activity.update` is in flight and only the newest appearance is delivered next; identical states are skipped. `ClockPreferences.activitySnapshot()` strips saved styles, recent colours / fonts and selection ids from `ContentState`.
+- **Day-boundary refresh.** A running Live Activity's timer range is recomputed when the app returns to the foreground or the system posts a significant time change. Because iOS does not let an app update a Live Activity in the background without push notifications, an activity left untouched across midnight (24-hour mode) or 1:00 / 13:00 (12-hour mode) shows the range's end value until the app is opened again. Widgets handle these boundaries on their own through timeline entries.
+- **No-seconds Live Activity.** Without seconds the Live Activity draws a static time; the minute does not roll over while the app is suspended.
 
 ## Widgets
 
