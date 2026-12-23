@@ -156,16 +156,6 @@ file_refs.append(
 
 # --- Build files -------------------------------------------------------------
 
-app_source_builds = [add_build_file("app", refs[p], os.path.basename(p)) for p in APP + CORE + UI]
-widget_source_builds = [add_build_file("widget", refs[p], os.path.basename(p)) for p in WIDGET + CORE + UI]
-test_source_builds = [add_build_file("tests", refs[p], os.path.basename(p)) for p in TESTS]
-app_resource_builds = [add_build_file("app-resources", refs[ASSETS], os.path.basename(ASSETS))]
-widget_embed_build = uid("buildfile:embed-widget")
-build_files.append(
-    f"\t\t{widget_embed_build} /* LumaClockWidget.appex in Embed Foundation Extensions */ = {{isa = PBXBuildFile; fileRef = {widget_product_ref} /* LumaClockWidget.appex */; settings = {{ATTRIBUTES = (RemoveHeadersOnCopy, ); }}; }};"
-)
-
-
 def group(gid: str, name: str | None, path: str | None, children: list[tuple[str, str]], source_tree: str = '"<group>"') -> str:
     lines = [f"\t\t{gid} /* {name or path} */ = {{", "\t\t\tisa = PBXGroup;", "\t\t\tchildren = ("]
     for child_id, child_name in children:
@@ -386,14 +376,7 @@ def phase_with_comments(pid: str, isa: str, ids: list[str], extra_lines: list[st
     return "\n".join(lines)
 
 
-app_source_ids = [uid(f"buildfile:app") for _ in APP + CORE + UI]
-# Build file ids are keyed by target + path to stay unique across targets.
-def build_id(target: str, path: str) -> str:
-    return uid(f"buildfile:{target}:{path}")
-
-
-# Rewrite build files with per-target path keys (unique ids).
-build_files = []
+# Build file ids are keyed by target + path so they stay unique across targets.
 app_source_ids = [add_build_file(f"app:{p}", refs[p], os.path.basename(p)) for p in APP + CORE + UI]
 widget_source_ids = [add_build_file(f"widget:{p}", refs[p], os.path.basename(p)) for p in WIDGET + CORE + UI]
 test_source_ids = [add_build_file(f"tests:{p}", refs[p], os.path.basename(p)) for p in TESTS]

@@ -47,10 +47,11 @@ open LumaClock.xcodeproj
 ### 命令行
 
 ```bash
-make build       # 重新生成工程并构建 app + 小组件 + 测试（模拟器）
-make test        # 在 iOS 模拟器中运行 66 个单元测试
+make build       # 构建 app + 小组件 + 测试（模拟器）
+make test        # 在 iOS 模拟器中运行 86 个单元测试
 make test-kit    # 在 Mac 主机上用 SwiftPM 运行同一套测试（更快的反馈）
 make run         # 在已启动的模拟器上安装并运行
+make ipa         # 在 dist/ 生成未签名的发布版 IPA（含 dSYMs）
 make icon        # 根据品牌标记几何重新生成 1024 pt 应用图标
 make project     # 增删源文件后重新生成 project.pbxproj
 make clean
@@ -97,7 +98,9 @@ LumaClockKit/               本地 Swift Package，承载可移植代码
   Tests/LumaClockCoreTests/ 86 个可移植单元测试
 LumaClockTests/             同一套测试，接入 Xcode 测试 target
 Config/                     Info.plist 与 App Group entitlements
-scripts/generate_xcodeproj.py
+scripts/generate_xcodeproj.py   根据源码树生成 Xcode 工程
+scripts/package_ipa.sh          归档 Release 构建并打包未签名 IPA 与 dSYMs
+.github/workflows/release.yml   CI：测试、构建 IPA 并发布 GitHub Release
 docs/screenshots/
 ```
 
@@ -147,6 +150,52 @@ docs/screenshots/
 xcrun simctl launch booted com.lumaclock.app -tab appearance -preset neon
 xcrun simctl launch booted com.lumaclock.app -liveActivity
 ```
+
+## 持续集成与发布
+
+`.github/workflows/release.yml` 在 GitHub Actions 上完成测试、构建与发布：
+
+| Job | Runner | 作用 |
+| --- | --- | --- |
+| **Package tests** | `macos-15` | 重新生成 `LumaClock.xcodeproj`，若与已提交的文件不一致则失败；随后运行 86 个可移植单元测试（在 `LumaClockKit` 中执行 `swift test --disable-sandbox`）。 |
+| **Simulator tests** | `macos-15` | 自动挑选一个可用的 iPhone 模拟器，在应用宿主中运行 `LumaClockTests`。 |
+| **Build unsigned IPA** | `macos-15` | 用 `scripts/package_ipa.sh` 归档 Release 版应用（app + 小组件扩展 + 实时活动），并把 IPA 与 dSYMs 作为 workflow artifact 上传。 |
+| **Publish release** | `ubuntu-latest` | 仅在 push 时（PR 不发布）创建或更新 GitHub Release，附带产物、`SHA256SUMS.txt` 与中英双语说明。 |
+
+触发方式：
+
+- **推送 `vX.Y.Z` 标签**（如 `v1.0.0`）→ 发布带版本号的 Release，标题为 *LumaClock for iOS X.Y.Z*；带 semver 预发布后缀的标签（`v1.1.0-beta.1`）会发布为 GitHub pre-release。标签决定 `CFBundleShortVersionString`，workflow 运行序号决定 `CFBundleVersion`。
+- **推送到 `main`** 或 **手动运行 workflow** → 刷新滚动的 `nightly` 预发布。
+- **Pull request** → 只跑测试与构建，不发布任何内容。
+
+发布产物：
+
+| 文件 | 说明 |
+| --- | --- |
+| `LumaClock-<version>-iOS-unsigned.ipa`（nightly 为 `LumaClock-nightly-iOS-unsigned.ipa`） | 未签名的应用 + 小组件扩展 + 实时活动 |
+| `LumaClock-<version>-iOS-dSYMs.zip` | 用于符号化崩溃日志的调试符号 |
+| `SHA256SUMS.txt` | SHA-256 校验和 |
+
+### 本地打包 IPA
+
+```bash
+make ipa                           # 使用 scripts/generate_xcodeproj.py 中的版本号
+make ipa VERSION=1.2.3 BUILD=7     # 指定版本号与构建号
+make ipa PREFIX=LumaClock-nightly  # 自定义产物名前缀
+```
+
+产物输出到 `dist/`。`scripts/package_ipa.sh` 以 `CODE_SIGNING_ALLOWED=NO` 归档，校验小组件扩展已嵌入、两个 bundle 的版本号 / 构建号符合要求、二进制为 arm64，然后生成 IPA（`Payload/LumaClock.app`）与 dSYMs 压缩包。
+
+### 安装 Release
+
+- **未签名 IPA** —— 不需要 Apple 开发者账号或证书，但 iPhone 无法直接安装；请用 [AltStore](https://altstore.io)、[Sideloadly](https://sideloadly.io) 等自签工具配合自己的 Apple ID 安装，安装时会自动重签。
+- **App Group 说明** —— 免费 Apple ID 的描述文件不包含 `group.com.lumaclock.app`，小组件读不到应用当前的外观；可以在小组件的编辑菜单里固定一个预设，或使用付费开发者团队签名以获得完整体验。
+- **已签名构建** —— 在 Xcode 中打开 `LumaClock.xcodeproj`，为 **LumaClock** 与 **LumaClockWidget** 两个 target 设置团队（*Signing & Capabilities*），然后 **Product → Archive → Distribute App** 导出 Ad Hoc、TestFlight 或 App Store 版本；这样 App Group 也能正常工作。
+- 发版流程：修改 `scripts/generate_xcodeproj.py` 中的 `MARKETING_VERSION`（以及可选的 `BUILD_NUMBER`），执行 `make project` 并提交，然后 `git tag vX.Y.Z && git push --tags`。
+
+### Runner 说明
+
+macOS 任务运行在 `macos-15` runner 上，并会自动切换到镜像中最新安装的 Xcode；需要更新的 Xcode 镜像时修改 `runs-on` 即可。无需额外 secrets —— 发布使用默认的 `GITHUB_TOKEN`（release 任务带 `contents: write`）。
 
 ## 与桌面版 LumaClock 的关系
 

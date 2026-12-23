@@ -11,3 +11,7 @@ xcuserdata/
 .build/
 .swiftpm/
 .build-ios/
+
+# Release packaging output
+.build-release/
+dist/

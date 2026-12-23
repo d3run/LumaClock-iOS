@@ -1,0 +1,284 @@
+name: Build & Release
+
+# LumaClock for iOS is built on GitHub's macOS runners:
+#  - every push to main (and every manual run) refreshes the rolling "Nightly"
+#    pre-release with an unsigned IPA;
+#  - pushing a v* tag publishes one versioned GitHub Release (tags with a semver
+#    pre-release suffix such as v1.1.0-beta.1 become pre-releases);
+#  - pull requests only run the tests and the release build, never publish.
+#
+# The IPA is unsigned, so no Apple Developer account or certificates are
+# required: sideloading tools (AltStore, Sideloadly, ...) re-sign it with the
+# user's own Apple ID on install.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  test-kit:
+    name: Package tests
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Select the newest installed Xcode
+        run: |
+          set -euo pipefail
+          XCODE_APP="$(find /Applications -maxdepth 1 -name 'Xcode*.app' | sort -V | tail -n 1)"
+          if [[ -n "${XCODE_APP}" ]]; then
+            sudo xcode-select -s "${XCODE_APP}"
+          fi
+          xcodebuild -version
+          swift --version
+
+      - name: Verify LumaClock.xcodeproj is up to date
+        run: |
+          set -euo pipefail
+          python3 scripts/generate_xcodeproj.py
+          if ! git diff --exit-code -- LumaClock.xcodeproj; then
+            echo "error: LumaClock.xcodeproj is stale. Run 'make project' and commit the result." >&2
+            exit 1
+          fi
+
+      - name: Run portable unit tests
+        working-directory: LumaClockKit
+        run: swift test --disable-sandbox
+
+  test-ios:
+    name: Simulator tests
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Select the newest installed Xcode
+        run: |
+          set -euo pipefail
+          XCODE_APP="$(find /Applications -maxdepth 1 -name 'Xcode*.app' | sort -V | tail -n 1)"
+          if [[ -n "${XCODE_APP}" ]]; then
+            sudo xcode-select -s "${XCODE_APP}"
+          fi
+          xcodebuild -version
+
+      - name: Pick an available iPhone simulator
+        id: simulator
+        run: |
+          set -euo pipefail
+          UDID="$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          data = json.load(sys.stdin)
+          candidates = []
+          for runtime, devices in data.get("devices", {}).items():
+              if ".iOS-" not in runtime:
+                  continue
+              for device in devices:
+                  if device.get("isAvailable") and device["name"].startswith("iPhone"):
+                      candidates.append((runtime, device["name"], device["udid"]))
+          if not candidates:
+              raise SystemExit("no available iPhone simulator found")
+          candidates.sort()
+          runtime, name, udid = candidates[-1]
+          print(udid)
+          print(f"Selected {name} ({runtime})", file=sys.stderr)
+          ')"
+          echo "udid=${UDID}" >> "$GITHUB_OUTPUT"
+
+      - name: Run app unit tests in the simulator
+        run: |
+          set -euo pipefail
+          xcodebuild test \
+            -project LumaClock.xcodeproj \
+            -scheme LumaClock \
+            -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}" \
+            -derivedDataPath .build-ios
+
+  build-ios:
+    name: Build unsigned IPA
+    needs: [test-kit, test-ios]
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Select the newest installed Xcode
+        run: |
+          set -euo pipefail
+          XCODE_APP="$(find /Applications -maxdepth 1 -name 'Xcode*.app' | sort -V | tail -n 1)"
+          if [[ -n "${XCODE_APP}" ]]; then
+            sudo xcode-select -s "${XCODE_APP}"
+          fi
+          xcodebuild -version
+
+      - name: Resolve version
+        id: version
+        run: |
+          set -euo pipefail
+          if [[ "${GITHUB_REF_TYPE}" == "tag" && "${GITHUB_REF_NAME}" == v* ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+            PREFIX="LumaClock-${VERSION}"
+          else
+            VERSION="$(sed -n 's/^MARKETING_VERSION = "\(.*\)"$/\1/p' scripts/generate_xcodeproj.py | head -n 1)"
+            PREFIX="LumaClock-nightly"
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "prefix=${PREFIX}" >> "$GITHUB_OUTPUT"
+          echo "Building ${PREFIX} (version ${VERSION}, build ${GITHUB_RUN_NUMBER})"
+
+      - name: Package unsigned IPA
+        env:
+          PREFIX: ${{ steps.version.outputs.prefix }}
+          MARKETING_VERSION: ${{ steps.version.outputs.version }}
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: bash scripts/package_ipa.sh
+
+      - name: Upload release files
+        uses: actions/upload-artifact@v7
+        with:
+          name: LumaClock-iOS
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Publish release
+    needs: build-ios
+    if: github.event_name != 'pull_request'
+    # Publishing only needs gh + shell tools, so run on a Linux runner and avoid
+    # the macOS runner queue.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      # gh release needs a git checkout to resolve the repository and target commit.
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Download release files
+        uses: actions/download-artifact@v8
+        with:
+          name: LumaClock-iOS
+          path: artifacts
+
+      - name: Prepare assets and release notes
+        id: prep
+        run: |
+          set -euo pipefail
+          if [[ "${GITHUB_REF_TYPE}" == "tag" && "${GITHUB_REF_NAME}" == v* ]]; then
+            TAG="${GITHUB_REF_NAME}"
+            VERSION="${TAG#v}"
+            PREFIX="LumaClock-${VERSION}"
+            TITLE="LumaClock for iOS ${VERSION}"
+            CHANNEL="tag"
+            PRERELEASE="false"
+            # Semver pre-release tags (v1.1.0-beta.1) publish as GitHub pre-releases
+            # so they are never offered as "Latest".
+            if [[ "${VERSION}" == *-* ]]; then
+              PRERELEASE="true"
+            fi
+          else
+            TAG="nightly"
+            VERSION="nightly"
+            PREFIX="LumaClock-nightly"
+            TITLE="LumaClock for iOS Nightly (${GITHUB_SHA:0:7})"
+            CHANNEL="nightly"
+            PRERELEASE="true"
+          fi
+
+          mkdir -p upload
+          cp artifacts/* upload/
+          (cd upload && sha256sum * > SHA256SUMS.txt)
+
+          cat > upload/notes.md <<'EOF'
+          ## @TITLE@
+
+          Built automatically from commit `@SHA@` on @DATE@.
+
+          LumaClock for iOS: a SwiftUI clock app with Home Screen / Lock Screen widgets and a Live Activity that tick every second, even while the phone is locked. Requires iOS 17.0 or later.
+
+          | File | What it is |
+          | --- | --- |
+          | `@PREFIX@-iOS-unsigned.ipa` | App + widget extension + Live Activity, **unsigned** |
+          | `@PREFIX@-iOS-dSYMs.zip` | Debug symbols for symbolising crash reports |
+
+          Checksums are in `SHA256SUMS.txt`.
+
+          ### Install
+          - **Unsigned IPA:** the build is not signed with an Apple Developer certificate, so an iPhone will not install it directly. Use a sideloading tool such as AltStore or Sideloadly with your own Apple ID; it re-signs the app on install.
+          - **App Group caveat:** a free Apple ID provisioning profile does not include the `group.com.lumaclock.app` App Group, so the widget cannot read the app's current look. Pin a preset in the widget's Edit menu, or build a signed copy with your own team (Xcode → Signing & Capabilities) for the full experience.
+          - Requires an iPhone on iOS 17.0 or later.
+
+          ### 安装
+          - **未签名 IPA：** 构建未使用 Apple 开发者证书签名，iPhone 无法直接安装。请用 AltStore、Sideloadly 等自签工具配合自己的 Apple ID 安装（安装时会自动重签）。
+          - **App Group 说明：** 免费 Apple ID 的描述文件不包含 `group.com.lumaclock.app`，小组件读不到应用当前的外观；可以在小组件的编辑菜单里固定一个预设，或用自己的开发者团队签名构建以获得完整体验。
+          - 需要 iOS 17.0 及以上的 iPhone。
+          EOF
+
+          sed -i \
+            -e "s/@TITLE@/${TITLE}/g" \
+            -e "s/@PREFIX@/${PREFIX}/g" \
+            -e "s/@SHA@/${GITHUB_SHA:0:7}/g" \
+            -e "s/@DATE@/$(date -u +%Y-%m-%d)/g" \
+            upload/notes.md
+
+          {
+            echo "tag=${TAG}"
+            echo "title=${TITLE}"
+            echo "channel=${CHANNEL}"
+            echo "prerelease=${PRERELEASE}"
+          } >> "$GITHUB_OUTPUT"
+          ls -lh upload
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.prep.outputs.tag }}
+          TITLE: ${{ steps.prep.outputs.title }}
+          CHANNEL: ${{ steps.prep.outputs.channel }}
+          PRERELEASE: ${{ steps.prep.outputs.prerelease }}
+        run: |
+          set -euo pipefail
+          cd upload
+          ASSETS=()
+          for f in *; do
+            if [[ "$f" != "notes.md" ]]; then
+              ASSETS+=("$f")
+            fi
+          done
+          PRE=()
+          if [[ "$PRERELEASE" == "true" ]]; then
+            PRE=(--prerelease)
+          fi
+          if [[ "$CHANNEL" == "tag" ]]; then
+            if gh release view "$TAG" >/dev/null 2>&1; then
+              gh release upload "$TAG" "${ASSETS[@]}" --clobber
+              gh release edit "$TAG" --title "$TITLE" --notes-file notes.md "${PRE[@]}"
+            else
+              gh release create "$TAG" "${ASSETS[@]}" \
+                --title "$TITLE" --notes-file notes.md --verify-tag "${PRE[@]}"
+            fi
+          else
+            if gh release view "$TAG" >/dev/null 2>&1; then
+              gh release edit "$TAG" --target "$GITHUB_SHA" --title "$TITLE" --notes-file notes.md --prerelease
+              gh release upload "$TAG" "${ASSETS[@]}" --clobber
+            else
+              gh release create "$TAG" "${ASSETS[@]}" \
+                --target "$GITHUB_SHA" --title "$TITLE" --notes-file notes.md --prerelease
+            fi
+          fi

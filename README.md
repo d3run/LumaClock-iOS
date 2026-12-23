@@ -47,10 +47,11 @@ For a **physical device**:
 ### Command line
 
 ```bash
-make build       # regenerate the project, build app + widget + tests for the simulator
-make test        # run the 66 unit tests inside the iOS Simulator
+make build       # build app + widget + tests for the simulator
+make test        # run the 86 unit tests inside the iOS Simulator
 make test-kit    # run the same tests on the Mac host via SwiftPM (fast feedback)
 make run         # install and launch on an already-booted simulator
+make ipa         # build an unsigned release IPA (+ dSYMs) into dist/
 make icon        # regenerate the 1024 pt app icon from the brand mark geometry
 make project     # regenerate project.pbxproj after adding/removing source files
 make clean
@@ -97,7 +98,9 @@ LumaClockKit/               Local Swift package with the portable code
   Tests/LumaClockCoreTests/ 86 portable unit tests
 LumaClockTests/             Same tests, wired into the Xcode test target
 Config/                     Info.plist files and App Group entitlements
-scripts/generate_xcodeproj.py
+scripts/generate_xcodeproj.py   Generates the Xcode project from the source tree
+scripts/package_ipa.sh          Archives a Release build and packages the unsigned IPA + dSYMs
+.github/workflows/release.yml   CI: tests, IPA build and GitHub Release publishing
 docs/screenshots/
 ```
 
@@ -147,6 +150,52 @@ Launch arguments (handy for screenshots and UI checks):
 xcrun simctl launch booted com.lumaclock.app -tab appearance -preset neon
 xcrun simctl launch booted com.lumaclock.app -liveActivity
 ```
+
+## Continuous integration & releases
+
+`.github/workflows/release.yml` tests, builds and publishes the app on GitHub Actions:
+
+| Job | Runner | What it does |
+| --- | --- | --- |
+| **Package tests** | `macos-15` | Regenerates `LumaClock.xcodeproj` and fails if it differs from the committed file, then runs the 86 portable unit tests (`swift test --disable-sandbox` in `LumaClockKit`). |
+| **Simulator tests** | `macos-15` | Picks an available iPhone simulator and runs the `LumaClockTests` bundle hosted in the app. |
+| **Build unsigned IPA** | `macos-15` | Archives the Release app (app + widget extension + Live Activity) with `scripts/package_ipa.sh` and uploads the IPA and dSYMs as workflow artifacts. |
+| **Publish release** | `ubuntu-latest` | On pushes (never on pull requests) creates or updates the GitHub Release with the assets, `SHA256SUMS.txt` and bilingual notes. |
+
+Triggers:
+
+- **Push a tag `vX.Y.Z`** (e.g. `v1.0.0`) → a versioned release titled *LumaClock for iOS X.Y.Z*. Tags with a semver pre-release suffix (`v1.1.0-beta.1`) become GitHub pre-releases. The tag sets `CFBundleShortVersionString`; the workflow run number becomes `CFBundleVersion`.
+- **Push to `main`** or **Run workflow** → refreshes the rolling `nightly` pre-release.
+- **Pull request** → runs the tests and the build only, and never publishes.
+
+Release assets:
+
+| Asset | Description |
+| --- | --- |
+| `LumaClock-<version>-iOS-unsigned.ipa` (nightly: `LumaClock-nightly-iOS-unsigned.ipa`) | Unsigned app + widget extension + Live Activity |
+| `LumaClock-<version>-iOS-dSYMs.zip` | Debug symbols for symbolising crash reports |
+| `SHA256SUMS.txt` | SHA-256 checksums |
+
+### Building the IPA locally
+
+```bash
+make ipa                           # uses the version in scripts/generate_xcodeproj.py
+make ipa VERSION=1.2.3 BUILD=7     # stamp a version and build number
+make ipa PREFIX=LumaClock-nightly  # custom asset name prefix
+```
+
+The output lands in `dist/`. `scripts/package_ipa.sh` archives with `CODE_SIGNING_ALLOWED=NO`, checks that the widget extension is embedded, that both bundles carry the requested version / build and that the binaries are arm64, then writes the IPA (`Payload/LumaClock.app`) and the dSYMs zip.
+
+### Installing a release
+
+- **Unsigned IPA** — no Apple Developer account or certificates are involved. An iPhone will not install it directly; use a sideloading tool such as [AltStore](https://altstore.io) or [Sideloadly](https://sideloadly.io) with your own Apple ID, which re-signs the app on install.
+- **App Group caveat** — a free Apple ID provisioning profile does not include the `group.com.lumaclock.app` App Group, so the widget cannot read the app's current look. Pin a preset in the widget's Edit menu, or sign the app with a paid team for the full experience.
+- **Signed builds** — open `LumaClock.xcodeproj` in Xcode, set your team on both **LumaClock** and **LumaClockWidget** (*Signing & Capabilities*), then **Product → Archive → Distribute App** for Ad Hoc, TestFlight or the App Store; this also keeps the App Group working.
+- To cut a release: bump `MARKETING_VERSION` (and optionally `BUILD_NUMBER`) in `scripts/generate_xcodeproj.py`, run `make project`, commit, then `git tag vX.Y.Z && git push --tags`.
+
+### Runner notes
+
+The macOS jobs run on `macos-15` runners and switch to the newest Xcode installed on the image; change `runs-on` if you need a newer Xcode image. No extra secrets are required — publishing uses the default `GITHUB_TOKEN` with `contents: write`.
 
 ## Relationship to desktop LumaClock
 

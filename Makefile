@@ -5,8 +5,11 @@ DERIVED ?= .build-ios
 BUNDLE_ID ?= com.lumaclock.app
 APP := $(DERIVED)/Build/Products/Debug-iphonesimulator/LumaClock.app
 ICON := LumaClock/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+VERSION ?=
+BUILD ?=
+PREFIX ?=
 
-.PHONY: icon project build test test-kit run clean
+.PHONY: icon project build test test-kit run ipa clean
 
 ## Regenerate the 1024 pt app icon from the shared brand mark geometry.
 icon:
@@ -34,6 +37,10 @@ test-kit:
 run: build
 	xcrun simctl install booted "$(APP)"
 	xcrun simctl launch booted $(BUNDLE_ID)
+
+## Build an unsigned release IPA (+ dSYMs) into dist/. Optional: VERSION=1.2.3 BUILD=7 PREFIX=LumaClock-nightly
+ipa:
+	MARKETING_VERSION="$(VERSION)" BUILD_NUMBER="$(BUILD)" PREFIX="$(PREFIX)" bash scripts/package_ipa.sh
 
 clean:
 	rm -rf $(DERIVED) LumaClockKit/.build LumaClockKit/.swiftpm
