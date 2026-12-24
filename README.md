@@ -1,36 +1,91 @@
-# LumaClock for iOS
+<p align="center">
+  <img src="docs/icon.png" width="112" alt="LumaClock icon" />
+</p>
 
-A quiet little clock for your iPhone — tune colors, type and glow, then keep time on your Home Screen, Lock Screen and Dynamic Island.
+<h1 align="center">LumaClock for iOS</h1>
+
+<p align="center">
+  <b>A quiet little clock for your iPhone — with seconds that keep ticking on your Home Screen, Lock Screen and Dynamic Island.</b>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MITNC--1.0-red.svg" alt="License: MITNC-1.0" /></a>
+  <img src="https://img.shields.io/badge/Platform-iOS%2017%2B-black.svg" alt="Platform: iOS 17+" />
+  <img src="https://img.shields.io/badge/SwiftUI-F05138.svg" alt="SwiftUI" />
+  <img src="https://img.shields.io/badge/WidgetKit%20%2B%20Live%20Activity-5856D6.svg" alt="WidgetKit + Live Activity" />
+  <img src="https://img.shields.io/badge/Tests-86%20passing-brightgreen.svg" alt="Tests: 86 passing" />
+  <img src="https://img.shields.io/badge/Xcode-26%2B-blue.svg" alt="Xcode 26+" />
+</p>
+
+<p align="center">
+  <b>English</b> · <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+---
+
+LumaClock for iOS puts a calm, fully customizable clock on your iPhone and solves a small everyday annoyance: the iOS status bar never shows seconds. Tune colors, typeface, glow and background in the app, save your own looks, then keep time — down to the second — on your Home Screen, on the Lock Screen and in the Dynamic Island. Widgets and the Live Activity tick every second even while the phone is locked, and their backdrop follows the system light / dark setting.
 
 LumaClock for iOS is a standalone SwiftUI project that reuses the portable models, presets and clock-face layout of the desktop [LumaClock](https://github.com/d3run/LumaClock) app (Tauri + Swift/AppKit). It targets **iOS 17.0+** and ships as one Xcode project containing an app, a WidgetKit extension and a Live Activity.
 
-| Clock | Neon preset | Appearance |
-| --- | --- | --- |
-| <img src="docs/screenshots/clock.png" width="220"> | <img src="docs/screenshots/clock-neon.png" width="220"> | <img src="docs/screenshots/appearance.png" width="220"> |
-| **Typography** | **Time** | **More** |
-| <img src="docs/screenshots/typography.png" width="220"> | <img src="docs/screenshots/time.png" width="220"> | <img src="docs/screenshots/more.png" width="220"> |
+<p align="center">
+  <img src="docs/screenshots/clock.png" width="300" alt="LumaClock Clock tab — Mist preset" />
+</p>
+
+## Download
+
+Prebuilt releases live on the [Releases](../../releases) page. Pushing a `v*` tag such as `v1.0.0` publishes a GitHub Release titled `LumaClock for iOS 1.0.0`; tags with a pre-release suffix such as `v1.1.0-beta.1` are published as pre-releases. Every push to `main` refreshes the rolling `nightly` pre-release with the same set of assets.
+
+| Asset | What it is |
+| --- | --- |
+| `LumaClock-1.0.0-iOS-unsigned.ipa` (nightly: `LumaClock-nightly-iOS-unsigned.ipa`) | App + widget extension + Live Activity, **unsigned** |
+| `LumaClock-1.0.0-iOS-dSYMs.zip` | Debug symbols for symbolising crash reports |
+| `SHA256SUMS.txt` | SHA-256 checksums |
+
+**Unsigned IPA** — the release build is not signed with an Apple Developer certificate, so an iPhone will not install it directly. Use a sideloading tool such as [AltStore](https://altstore.io) or [Sideloadly](https://sideloadly.io) with your own Apple ID; it re-signs the app on install.
+
+> **App Group caveat:** a free Apple ID provisioning profile does not include the `group.com.lumaclock.app` App Group, so the widget cannot read the app's current look. Pin a preset in the widget's Edit menu, or sign the app with a paid team for the full experience.
+
+**Signed builds** — open `LumaClock.xcodeproj` in Xcode, set your team on both **LumaClock** and **LumaClockWidget** (*Signing & Capabilities*), then **Product → Archive → Distribute App** for Ad Hoc, TestFlight or the App Store. This also keeps the App Group working.
+
+Releases are built by GitHub Actions on `macos-15` (Apple Silicon) and Ubuntu runners — see [`.github/workflows/release.yml`](.github/workflows/release.yml). Every run checks that `LumaClock.xcodeproj` matches the generator, runs the 86 portable unit tests, runs the app's unit tests in an iPhone simulator, archives the Release app and attaches the IPA, dSYMs and `SHA256SUMS.txt` to the release. The same IPA can be built locally with `make ipa`.
 
 ## Features
 
-- **Live clock face** drawn with CoreText in SwiftUI `Canvas` — the same metrics, kerning, date row, AM/PM marker, glass/solid/transparent pill, drop shadow and glow as the desktop app.
-- **Six curated presets** (Mist, Minimal, Amber, Neon, Paper, Ink) plus **saved styles** — name the current look, apply, update, rename or delete it (long-press a style card).
-- **Appearance**: 22 text swatches, 18 background swatches, recent custom colors, RGB/hex editor, transparent / glass / solid background, tint strength, corner radius, drop shadow, glow and overall opacity.
-- **Typography**: 8 curated families, real available weights per family, size and tracking sliders, plus a searchable **System Fonts** picker with a recent-fonts history.
-- **Time**: 24-hour / 12-hour, seconds, blinking colon, date and weekday.
-- **Home Screen widgets** in small, medium and large, with an App Intent style picker (current look, any preset, any saved style). Seconds keep ticking every second, even between timeline refreshes.
-- **Lock Screen widgets**: circular, rectangular and inline, all ticking every second.
-- **Live Activity**: ticking clock on the Lock Screen and in the Dynamic Island (compact leading/trailing, expanded and minimal), styled live from the app's current look, and still ticking while the phone is locked.
-- **System appearance**: widget and Live Activity backdrops follow the system light / dark setting.
-- **Bilingual UI** — English (default) and Simplified Chinese, switchable at runtime without relaunching.
-- **Deep links and automation hooks** for shortcuts, widgets and screenshot scripts.
+**A live clock face drawn with CoreText.** The face is laid out once with CoreText metrics and drawn into a SwiftUI `Canvas`, so it keeps the same proportions, kerning, date row, AM/PM marker, glass / solid / transparent pill, rim, drop shadow and glow as the desktop app — in the app, in widgets and in the Live Activity.
+
+**Six curated looks, endless custom ones.** Start with Mist, Minimal, Amber, Neon, Paper or Ink, then tune text color (22 swatches), background style (transparent, glass or solid), fill color (18 swatches), tint strength, corner radius, drop shadow, glow and overall opacity. Custom colors are kept in a recent-colors row and edited in an RGB / hex sheet. Any manual tweak marks the look as *Custom*; timing changes keep your active preset.
+
+**Save any look as your own style.** Name the current look in **Clock → My Styles → Save Current as Style**; saved styles appear as preview cards you can apply, update with the current look, rename or delete (long-press a card). They survive a reset to defaults.
+
+**Typography with taste.** Eight curated typefaces with the real available weights per family, size and tracking sliders, plus a searchable **System Fonts** picker over every font family installed on the iPhone with a recent-fonts history. Widgets and the Live Activity use the same typeface.
+
+**Time your way.** 24-hour or 12-hour, seconds on or off, a blinking colon, a date line and a weekday. The face reflows around whatever you show.
+
+**Seconds that never stop — even on the Lock Screen.** Home Screen widgets come in small, medium and large with an App Intent style picker (current look, any preset, any saved style). Lock Screen widgets come as circular, rectangular and inline accessories. The Live Activity appears on the Lock Screen and in the Dynamic Island (compact leading / trailing, expanded and minimal) and follows appearance changes made in the app while it runs. All of them draw the time with system-updated timer text, so the seconds keep advancing while the app is suspended and the phone is locked.
+
+**Your system look, respected.** Widget and Live Activity backdrops follow the system light / dark setting through `@Environment(\.colorScheme)`.
+
+**English by default. 简体中文 built in.** Fresh installs start in English; switch to Simplified Chinese in **More → Language** and the whole interface updates instantly without a relaunch.
+
+**Quiet and local.** No network access, no analytics, no accounts. The app's ticker only runs in the foreground, widgets and the Live Activity run no background timers, and preferences stay in the App Group container on the device.
+
+## Screenshots
+
+| Clock | Neon preset | Appearance |
+| --- | --- | --- |
+| <img src="docs/screenshots/clock.png" width="200"> | <img src="docs/screenshots/clock-neon.png" width="200"> | <img src="docs/screenshots/appearance.png" width="200"> |
+| **Typography** | **Time** | **More** |
+| <img src="docs/screenshots/typography.png" width="200"> | <img src="docs/screenshots/time.png" width="200"> | <img src="docs/screenshots/more.png" width="200"> |
+
+Screenshots are captured from the iPhone 18 Pro simulator (iOS 27.2).
 
 ## Requirements
 
-- Xcode 26 or newer (built and tested with Xcode 27.3, iOS 27.3 SDK / iPhone 18 Pro simulator)
-- iOS 17.0+ deployment target
-- macOS host
+- **iPhone on iOS 17.0 or later** — built and tested with Xcode 27.3, iOS 27.3 SDK / iPhone 18 Pro simulator
+- **Xcode 26 or newer** and a macOS host to build from source
+- Prebuilt releases need nothing extra beyond a sideloading tool (see [Download](#download))
 
-## Getting started
+## Quick start
 
 ```bash
 open LumaClock.xcodeproj
@@ -63,6 +118,42 @@ make clean
 xcodebuild -project LumaClock.xcodeproj -scheme LumaClock \
   -destination 'platform=iOS Simulator,name=iPhone 18 Pro' \
   -derivedDataPath .build-ios test
+```
+
+## How to use
+
+| Action | Where |
+| --- | --- |
+| **Preview the clock and switch presets** | **Clock** tab → **Style Presets** |
+| **Save the current look** | **Clock** tab → **My Styles** → **Save Current as Style**; long-press a saved style card to apply, update, rename or delete it |
+| **Tune colors, background, shadow and glow** | **Appearance** tab |
+| **Pick a typeface, weight, size or tracking** | **Typography** tab |
+| **Change hour system, seconds, colon blink, date or weekday** | **Time** tab |
+| **Language, widget help, about, reset to defaults** | **More** tab |
+| **Add a widget** | Long-press the Home Screen or Lock Screen → **Edit Widgets** → **LumaClock**; long-press a placed widget → **Edit Widget** to pin a style |
+| **Start the Live Activity** | **Clock** tab → **Live Activity** → **Start Live Activity** |
+
+## Widgets
+
+After installing the app, long-press the Home Screen → **Edit Widgets** → **LumaClock** (small, medium, large), or customize the Lock Screen and add the circular / rectangular / inline accessory. Long-press a placed widget → **Edit Widget** to pick a style: *Current Look* follows the app, or pin any preset or saved style. Widget backdrops follow the system light / dark setting.
+
+## Live Activity
+
+Start it from the **Clock** tab → **Live Activity → Start Live Activity**. It appears on the Lock Screen and in the Dynamic Island, keeps ticking every second while the phone is locked, follows the system light / dark setting, and follows appearance changes made in the app while it runs. Ending it from the app dismisses it immediately.
+
+## Deep links & automation
+
+| URL | Effect |
+| --- | --- |
+| `lumaclock://preset/<id>` | Apply a preset (`mist`, `minimal`, `amber`, `neon`, `paper`, `ink`) |
+| `lumaclock://style/<id>` | Apply a saved style by id |
+| `lumaclock://tab/<clock\|appearance\|typography\|time\|more>` | Switch tab |
+
+Launch arguments (handy for screenshots and UI checks):
+
+```bash
+xcrun simctl launch booted com.lumaclock.app -tab appearance -preset neon
+xcrun simctl launch booted com.lumaclock.app -liveActivity
 ```
 
 ## Project layout
@@ -101,6 +192,7 @@ Config/                     Info.plist files and App Group entitlements
 scripts/generate_xcodeproj.py   Generates the Xcode project from the source tree
 scripts/package_ipa.sh          Archives a Release build and packages the unsigned IPA + dSYMs
 .github/workflows/release.yml   CI: tests, IPA build and GitHub Release publishing
+docs/icon.png               Brand mark used in this README
 docs/screenshots/
 ```
 
@@ -128,29 +220,6 @@ docs/screenshots/
 - **Day-boundary refresh.** A running Live Activity's timer range is recomputed when the app returns to the foreground or the system posts a significant time change. Because iOS does not let an app update a Live Activity in the background without push notifications, an activity left untouched across midnight (24-hour mode) or 1:00 / 13:00 (12-hour mode) shows the range's end value until the app is opened again. Widgets handle these boundaries on their own through timeline entries.
 - **No-seconds Live Activity.** Without seconds the Live Activity draws a static time; the minute does not roll over while the app is suspended.
 
-## Widgets
-
-After installing the app, long-press the Home Screen → **Edit Widgets** → **LumaClock** (small, medium, large), or customize the Lock Screen and add the circular / rectangular / inline accessory. Long-press a placed widget → **Edit Widget** to pick a style: *Current Look* follows the app, or pin any preset or saved style. Widget backdrops follow the system light / dark setting.
-
-## Live Activity
-
-Start it from the **Clock** tab → **Live Activity → Start Live Activity**. It appears on the Lock Screen and in the Dynamic Island, keeps ticking every second while the phone is locked, follows the system light / dark setting, and follows appearance changes made in the app while it runs. Ending it from the app dismisses it immediately.
-
-## Deep links & automation
-
-| URL | Effect |
-| --- | --- |
-| `lumaclock://preset/<id>` | Apply a preset (`mist`, `minimal`, `amber`, `neon`, `paper`, `ink`) |
-| `lumaclock://style/<id>` | Apply a saved style by id |
-| `lumaclock://tab/<clock\|appearance\|typography\|time\|more>` | Switch tab |
-
-Launch arguments (handy for screenshots and UI checks):
-
-```bash
-xcrun simctl launch booted com.lumaclock.app -tab appearance -preset neon
-xcrun simctl launch booted com.lumaclock.app -liveActivity
-```
-
 ## Continuous integration & releases
 
 `.github/workflows/release.yml` tests, builds and publishes the app on GitHub Actions:
@@ -168,14 +237,6 @@ Triggers:
 - **Push to `main`** or **Run workflow** → refreshes the rolling `nightly` pre-release.
 - **Pull request** → runs the tests and the build only, and never publishes.
 
-Release assets:
-
-| Asset | Description |
-| --- | --- |
-| `LumaClock-<version>-iOS-unsigned.ipa` (nightly: `LumaClock-nightly-iOS-unsigned.ipa`) | Unsigned app + widget extension + Live Activity |
-| `LumaClock-<version>-iOS-dSYMs.zip` | Debug symbols for symbolising crash reports |
-| `SHA256SUMS.txt` | SHA-256 checksums |
-
 ### Building the IPA locally
 
 ```bash
@@ -186,21 +247,50 @@ make ipa PREFIX=LumaClock-nightly  # custom asset name prefix
 
 The output lands in `dist/`. `scripts/package_ipa.sh` archives with `CODE_SIGNING_ALLOWED=NO`, checks that the widget extension is embedded, that both bundles carry the requested version / build and that the binaries are arm64, then writes the IPA (`Payload/LumaClock.app`) and the dSYMs zip.
 
-### Installing a release
+### Cutting a release
 
-- **Unsigned IPA** — no Apple Developer account or certificates are involved. An iPhone will not install it directly; use a sideloading tool such as [AltStore](https://altstore.io) or [Sideloadly](https://sideloadly.io) with your own Apple ID, which re-signs the app on install.
-- **App Group caveat** — a free Apple ID provisioning profile does not include the `group.com.lumaclock.app` App Group, so the widget cannot read the app's current look. Pin a preset in the widget's Edit menu, or sign the app with a paid team for the full experience.
-- **Signed builds** — open `LumaClock.xcodeproj` in Xcode, set your team on both **LumaClock** and **LumaClockWidget** (*Signing & Capabilities*), then **Product → Archive → Distribute App** for Ad Hoc, TestFlight or the App Store; this also keeps the App Group working.
-- To cut a release: bump `MARKETING_VERSION` (and optionally `BUILD_NUMBER`) in `scripts/generate_xcodeproj.py`, run `make project`, commit, then `git tag vX.Y.Z && git push --tags`.
+1. Bump `MARKETING_VERSION` (and optionally `BUILD_NUMBER`) in `scripts/generate_xcodeproj.py`, then run `make project` and commit the regenerated `LumaClock.xcodeproj`.
+2. Tag the commit and push the tag:
+
+```bash
+git tag v1.1.0
+git push origin v1.1.0
+```
+
+The workflow stamps the tag version and the run number into the archive, builds the IPA and publishes the release with notes and checksums. No extra secrets are required — publishing uses the default `GITHUB_TOKEN` with `contents: write`.
 
 ### Runner notes
 
-The macOS jobs run on `macos-15` runners and switch to the newest Xcode installed on the image; change `runs-on` if you need a newer Xcode image. No extra secrets are required — publishing uses the default `GITHUB_TOKEN` with `contents: write`.
+The macOS jobs run on `macos-15` runners and switch to the newest Xcode installed on the image; change `runs-on` if you need a newer Xcode image. If the release job fails with a permission error, enable **Read and write permissions** under *Settings → Actions → General → Workflow permissions*.
 
 ## Relationship to desktop LumaClock
 
 The desktop app ([github.com/d3run/LumaClock](https://github.com/d3run/LumaClock)) remains a separate project in its own repository. This iOS project was started from its Swift models, presets, localization and face layout, adapted for UIKit/SwiftUI (fonts via `UIFont` / `UIFontDescriptor`, dynamic colors, `Canvas` rendering) and extended with widgets, a Live Activity, iOS-specific copy and tests. Changes made here do not automatically flow back; the two codebases are independent.
 
+## Contributing
+
+Issues and pull requests are welcome. A few guidelines keep the project coherent:
+
+1. Run `make test-kit` (or `make build`) before opening a PR, and run `make project` after adding or removing source files — CI fails if the committed `LumaClock.xcodeproj` is stale.
+2. Add new interface copy to both English and Simplified Chinese in `LumaClockKit/Sources/LumaClockUI/IOSStrings.swift` and `LumaClockKit/Sources/LumaClockCore/L10n.swift`.
+3. Keep seconds ticking on the system-updated `Text(timerInterval:)` path (`TickingClockText` / `TickingClockFace`) — a `TimelineView` or `Timer` freezes in widgets and the Live Activity once the app is suspended.
+4. Keep the app offline and free of telemetry; preferences belong in the shared App Group defaults through `ClockStore`.
+5. Keep pull requests focused; small, reviewable changes are merged fastest.
+
+By contributing, you agree that your contribution is licensed under the same MITNC-1.0 terms as the rest of the project, and that you have the right to submit it.
+
 ## License
 
-[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) © 2026 d3run
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
+LumaClock for iOS is released under the **MIT + NO CLAUDE License (MITNC-1.0)**, SPDX identifier `LicenseRef-MITNC-1.0`. See [LICENSE](LICENSE) for the full text.
+
+In short: MIT-style permissive terms — use, copy, modify, merge, publish, distribute, sublicense and sell — for everyone **except Anthropic, PBC** and its affiliates, personnel acting on its behalf, and its crawlers, training/evaluation pipelines, products and internal models, against which all rights are reserved. The exclusion and reserved text-and-data-mining rights are in Section 2 of the license and must be preserved in copies and derivative works. Upstream license and rationale: [the-shop/mitnc](https://github.com/the-shop/mitnc).
+
+> **Note:** MITNC-1.0 is **source-available**, not OSI-approved open source, because the Open Source Definition forbids restrictions targeting specific persons or organizations (OSD §5). It is derived from MIT. This summary is not legal advice; read the [full license](LICENSE) or consult counsel for your jurisdiction. If you fork the project, replace the copyright line in `LICENSE` with your own name or organization.
+
+LumaClock for iOS is built only with Apple frameworks — SwiftUI, WidgetKit, ActivityKit and CoreText. The typefaces it offers are system fonts supplied by iOS. LumaClock is an independent project and is not affiliated with Apple Inc.; iPhone, iOS, Live Activities and Dynamic Island are trademarks of Apple Inc.
+
+---
+
+<p align="center"><sub>Built by d3run · <a href="README.zh-CN.md">阅读中文文档</a></sub></p>
